@@ -1,0 +1,1514 @@
+Merge #1 256 ('\eow') + 32 (' ') = 258 ('\eow ')
+
+Merge #2 101 ('e') + 258 ('\eow ') = 259 ('e\eow ')
+
+Merge #3 116 ('t') + 104 ('h') = 260 ('th')
+
+Merge #4 100 ('d') + 258 ('\eow ') = 261 ('d\eow ')
+
+Merge #5 110 ('n') + 258 ('\eow ') = 262 ('n\eow ')
+
+Merge #6 110 ('n') + 261 ('d\eow ') = 263 ('nd\eow ')
+
+Merge #7 115 ('s') + 258 ('\eow ') = 264 ('s\eow ')
+
+Merge #8 44 (',') + 258 ('\eow ') = 265 (',\eow ')
+
+Merge #9 116 ('t') + 258 ('\eow ') = 266 ('t\eow ')
+
+Merge #10 260 ('th') + 259 ('e\eow ') = 267 ('the\eow ')
+
+Merge #11 101 ('e') + 114 ('r') = 268 ('er')
+
+Merge #12 101 ('e') + 262 ('n\eow ') = 269 ('en\eow ')
+
+Merge #13 97 ('a') + 263 ('nd\eow ') = 270 ('and\eow ')
+
+Merge #14 111 ('o') + 258 ('\eow ') = 271 ('o\eow ')
+
+Merge #15 258 ('\eow ') + 71 ('G') = 272 ('\eow G')
+
+Merge #16 111 ('o') + 117 ('u') = 273 ('ou')
+
+Merge #17 272 ('\eow G') + 269 ('en\eow ') = 274 ('\eow Gen\eow ')
+
+Merge #18 71 ('G') + 259 ('e\eow ') = 275 ('Ge\eow ')
+
+Merge #19 10 ('
+') + 275 ('Ge\eow ') = 276 ('
+Ge\eow ')
+
+Merge #20 102 ('f') + 258 ('\eow ') = 277 ('f\eow ')
+
+Merge #21 104 ('h') + 105 ('i') = 278 ('hi')
+
+Merge #22 121 ('y') + 258 ('\eow ') = 279 ('y\eow ')
+
+Merge #23 111 ('o') + 277 ('f\eow ') = 280 ('of\eow ')
+
+Merge #24 114 ('r') + 258 ('\eow ') = 281 ('r\eow ')
+
+Merge #25 116 ('t') + 271 ('o\eow ') = 282 ('to\eow ')
+
+Merge #26 46 ('.') + 257 ('\eos') = 283 ('.\eos')
+
+Merge #27 105 ('i') + 110 ('n') = 284 ('in')
+
+Merge #28 283 ('.\eos') + 276 ('
+Ge\eow ') = 285 ('.\eos
+Ge\eow ')
+
+Merge #29 104 ('h') + 97 ('a') = 286 ('ha')
+
+Merge #30 58 (':') + 49 ('1') = 287 (':1')
+
+Merge #31 258 ('\eow ') + 65 ('A') = 288 ('\eow A')
+
+Merge #32 101 ('e') + 97 ('a') = 289 ('ea')
+
+Merge #33 121 ('y') + 273 ('ou') = 290 ('you')
+
+Merge #34 288 ('\eow A') + 263 ('nd\eow ') = 291 ('\eow And\eow ')
+
+Merge #35 108 ('l') + 258 ('\eow ') = 292 ('l\eow ')
+
+Merge #36 115 ('s') + 97 ('a') = 293 ('sa')
+
+Merge #37 284 ('in') + 103 ('g') = 294 ('ing')
+
+Merge #38 119 ('w') + 105 ('i') = 295 ('wi')
+
+Merge #39 109 ('m') + 258 ('\eow ') = 296 ('m\eow ')
+
+Merge #40 58 (':') + 50 ('2') = 297 (':2')
+
+Merge #41 268 ('er') + 258 ('\eow ') = 298 ('er\eow ')
+
+Merge #42 104 ('h') + 259 ('e\eow ') = 299 ('he\eow ')
+
+Merge #43 108 ('l') + 292 ('l\eow ') = 300 ('ll\eow ')
+
+Merge #44 109 ('m') + 259 ('e\eow ') = 301 ('me\eow ')
+
+Merge #45 115 ('s') + 101 ('e') = 302 ('se')
+
+Merge #46 111 ('o') + 110 ('n') = 303 ('on')
+
+Merge #47 260 ('th') + 101 ('e') = 304 ('the')
+
+Merge #48 105 ('i') + 262 ('n\eow ') = 305 ('in\eow ')
+
+Merge #49 118 ('v') + 259 ('e\eow ') = 306 ('ve\eow ')
+
+Merge #50 119 ('w') + 97 ('a') = 307 ('wa')
+
+Merge #51 278 ('hi') + 264 ('s\eow ') = 308 ('his\eow ')
+
+Merge #52 102 ('f') + 111 ('o') = 309 ('fo')
+
+Merge #53 109 ('m') + 97 ('a') = 310 ('ma')
+
+Merge #54 265 (',\eow ') + 270 ('and\eow ') = 311 (',\eow and\eow ')
+
+Merge #55 294 ('ing') + 258 ('\eow ') = 312 ('ing\eow ')
+
+Merge #56 97 ('a') + 99 ('c') = 313 ('ac')
+
+Merge #57 101 ('e') + 110 ('n') = 314 ('en')
+
+Merge #58 104 ('h') + 258 ('\eow ') = 315 ('h\eow ')
+
+Merge #59 260 ('th') + 258 ('\eow ') = 316 ('th\eow ')
+
+Merge #60 97 ('a') + 110 ('n') = 317 ('an')
+
+Merge #61 293 ('sa') + 105 ('i') = 318 ('sai')
+
+Merge #62 111 ('o') + 262 ('n\eow ') = 319 ('on\eow ')
+
+Merge #63 114 ('r') + 97 ('a') = 320 ('ra')
+
+Merge #64 114 ('r') + 111 ('o') = 321 ('ro')
+
+Merge #65 111 ('o') + 114 ('r') = 322 ('or')
+
+Merge #66 97 ('a') + 258 ('\eow ') = 323 ('a\eow ')
+
+Merge #67 99 ('c') + 97 ('a') = 324 ('ca')
+
+Merge #68 309 ('fo') + 281 ('r\eow ') = 325 ('for\eow ')
+
+Merge #69 100 ('d') + 265 (',\eow ') = 326 ('d,\eow ')
+
+Merge #70 98 ('b') + 101 ('e') = 327 ('be')
+
+Merge #71 290 ('you') + 258 ('\eow ') = 328 ('you\eow ')
+
+Merge #72 260 ('th') + 268 ('er') = 329 ('ther')
+
+Merge #73 101 ('e') + 115 ('s') = 330 ('es')
+
+Merge #74 307 ('wa') + 264 ('s\eow ') = 331 ('was\eow ')
+
+Merge #75 58 (':') + 51 ('3') = 332 (':3')
+
+Merge #76 295 ('wi') + 300 ('ll\eow ') = 333 ('will\eow ')
+
+Merge #77 111 ('o') + 119 ('w') = 334 ('ow')
+
+Merge #78 73 ('I') + 258 ('\eow ') = 335 ('I\eow ')
+
+Merge #79 59 (';') + 258 ('\eow ') = 336 (';\eow ')
+
+Merge #80 290 ('you') + 281 ('r\eow ') = 337 ('your\eow ')
+
+Merge #81 105 ('i') + 264 ('s\eow ') = 338 ('is\eow ')
+
+Merge #82 97 ('a') + 266 ('t\eow ') = 339 ('at\eow ')
+
+Merge #83 274 ('\eow Gen\eow ') + 51 ('3') = 340 ('\eow Gen\eow 3')
+
+Merge #84 97 ('a') + 114 ('r') = 341 ('ar')
+
+Merge #85 117 ('u') + 266 ('t\eow ') = 342 ('ut\eow ')
+
+Merge #86 119 ('w') + 104 ('h') = 343 ('wh')
+
+Merge #87 274 ('\eow Gen\eow ') + 50 ('2') = 344 ('\eow Gen\eow 2')
+
+Merge #88 274 ('\eow Gen\eow ') + 52 ('4') = 345 ('\eow Gen\eow 4')
+
+Merge #89 289 ('ea') + 114 ('r') = 346 ('ear')
+
+Merge #90 109 ('m') + 279 ('y\eow ') = 347 ('my\eow ')
+
+Merge #91 280 ('of\eow ') + 267 ('the\eow ') = 348 ('of\eow the\eow ')
+
+Merge #92 58 (':') + 258 ('\eow ') = 349 (':\eow ')
+
+Merge #93 103 ('g') + 97 ('a') = 350 ('ga')
+
+Merge #94 295 ('wi') + 316 ('th\eow ') = 351 ('with\eow ')
+
+Merge #95 108 ('l') + 105 ('i') = 352 ('li')
+
+Merge #96 98 ('b') + 259 ('e\eow ') = 353 ('be\eow ')
+
+Merge #97 318 ('sai') + 326 ('d,\eow ') = 354 ('said,\eow ')
+
+Merge #98 285 ('.\eos
+Ge\eow ') + 51 ('3') = 355 ('.\eos
+Ge\eow 3')
+
+Merge #99 111 ('o') + 111 ('o') = 356 ('oo')
+
+Merge #100 102 ('f') + 97 ('a') = 357 ('fa')
+
+Merge #101 274 ('\eow Gen\eow ') + 49 ('1') = 358 ('\eow Gen\eow 1')
+
+Merge #102 109 ('m') + 101 ('e') = 359 ('me')
+
+Merge #103 107 ('k') + 258 ('\eow ') = 360 ('k\eow ')
+
+Merge #104 103 ('g') + 104 ('h') = 361 ('gh')
+
+Merge #105 115 ('s') + 259 ('e\eow ') = 362 ('se\eow ')
+
+Merge #106 108 ('l') + 101 ('e') = 363 ('le')
+
+Merge #107 286 ('ha') + 261 ('d\eow ') = 364 ('had\eow ')
+
+Merge #108 260 ('th') + 339 ('at\eow ') = 365 ('that\eow ')
+
+Merge #109 285 ('.\eos
+Ge\eow ') + 50 ('2') = 366 ('.\eos
+Ge\eow 2')
+
+Merge #110 116 ('t') + 105 ('i') = 367 ('ti')
+
+Merge #111 100 ('d') + 97 ('a') = 368 ('da')
+
+Merge #112 285 ('.\eos
+Ge\eow ') + 52 ('4') = 369 ('.\eos
+Ge\eow 4')
+
+Merge #113 116 ('t') + 97 ('a') = 370 ('ta')
+
+Merge #114 324 ('ca') + 301 ('me\eow ') = 371 ('came\eow ')
+
+Merge #115 314 ('en') + 266 ('t\eow ') = 372 ('ent\eow ')
+
+Merge #116 99 ('c') + 111 ('o') = 373 ('co')
+
+Merge #117 39 (''') + 264 ('s\eow ') = 374 (''s\eow ')
+
+Merge #118 114 ('r') + 101 ('e') = 375 ('re')
+
+Merge #119 111 ('o') + 266 ('t\eow ') = 376 ('ot\eow ')
+
+Merge #120 97 ('a') + 300 ('ll\eow ') = 377 ('all\eow ')
+
+Merge #121 261 ('d\eow ') + 282 ('to\eow ') = 378 ('d\eow to\eow ')
+
+Merge #122 286 ('ha') + 306 ('ve\eow ') = 379 ('have\eow ')
+
+Merge #123 268 ('er') + 259 ('e\eow ') = 380 ('ere\eow ')
+
+Merge #124 115 ('s') + 303 ('on') = 381 ('son')
+
+Merge #125 260 ('th') + 298 ('er\eow ') = 382 ('ther\eow ')
+
+Merge #126 350 ('ga') + 306 ('ve\eow ') = 383 ('gave\eow ')
+
+Merge #127 105 ('i') + 114 ('r') = 384 ('ir')
+
+Merge #128 102 ('f') + 321 ('ro') = 385 ('fro')
+
+Merge #129 258 ('\eow ') + 84 ('T') = 386 ('\eow T')
+
+Merge #130 107 ('k') + 259 ('e\eow ') = 387 ('ke\eow ')
+
+Merge #131 385 ('fro') + 296 ('m\eow ') = 388 ('from\eow ')
+
+Merge #132 305 ('in\eow ') + 267 ('the\eow ') = 389 ('in\eow the\eow ')
+
+Merge #133 103 ('g') + 105 ('i') = 390 ('gi')
+
+Merge #134 114 ('r') + 289 ('ea') = 391 ('rea')
+
+Merge #135 304 ('the') + 279 ('y\eow ') = 392 ('they\eow ')
+
+Merge #136 285 ('.\eos
+Ge\eow ') + 49 ('1') = 393 ('.\eos
+Ge\eow 1')
+
+Merge #137 99 ('c') + 315 ('h\eow ') = 394 ('ch\eow ')
+
+Merge #138 115 ('s') + 116 ('t') = 395 ('st')
+
+Merge #139 111 ('o') + 261 ('d\eow ') = 396 ('od\eow ')
+
+Merge #140 119 ('w') + 372 ('ent\eow ') = 397 ('went\eow ')
+
+Merge #141 104 ('h') + 101 ('e') = 398 ('he')
+
+Merge #142 110 ('n') + 97 ('a') = 399 ('na')
+
+Merge #143 112 ('p') + 342 ('ut\eow ') = 400 ('put\eow ')
+
+Merge #144 264 ('s\eow ') + 280 ('of\eow ') = 401 ('s\eow of\eow ')
+
+Merge #145 278 ('hi') + 296 ('m\eow ') = 402 ('him\eow ')
+
+Merge #146 101 ('e') + 118 ('v') = 403 ('ev')
+
+Merge #147 318 ('sai') + 378 ('d\eow to\eow ') = 404 ('said\eow to\eow ')
+
+Merge #148 105 ('i') + 266 ('t\eow ') = 405 ('it\eow ')
+
+Merge #149 105 ('i') + 281 ('r\eow ') = 406 ('ir\eow ')
+
+Merge #150 341 ('ar') + 259 ('e\eow ') = 407 ('are\eow ')
+
+Merge #151 110 ('n') + 376 ('ot\eow ') = 408 ('not\eow ')
+
+Merge #152 58 (':') + 52 ('4') = 409 (':4')
+
+Merge #153 111 ('o') + 98 ('b') = 410 ('ob')
+
+Merge #154 119 ('w') + 380 ('ere\eow ') = 411 ('were\eow ')
+
+Merge #155 100 ('d') + 259 ('e\eow ') = 412 ('de\eow ')
+
+Merge #156 116 ('t') + 298 ('er\eow ') = 413 ('ter\eow ')
+
+Merge #157 304 ('the') + 406 ('ir\eow ') = 414 ('their\eow ')
+
+Merge #158 98 ('b') + 320 ('ra') = 415 ('bra')
+
+Merge #159 282 ('to\eow ') + 267 ('the\eow ') = 416 ('to\eow the\eow ')
+
+Merge #160 109 ('m') + 265 (',\eow ') = 417 ('m,\eow ')
+
+Merge #161 119 ('w') + 278 ('hi') = 418 ('whi')
+
+Merge #162 74 ('J') + 313 ('ac') = 419 ('Jac')
+
+Merge #163 419 ('Jac') + 410 ('ob') = 420 ('Jacob')
+
+Merge #164 386 ('\eow T') + 104 ('h') = 421 ('\eow Th')
+
+Merge #165 334 ('ow') + 258 ('\eow ') = 422 ('ow\eow ')
+
+Merge #166 110 ('n') + 100 ('d') = 423 ('nd')
+
+Merge #167 105 ('i') + 116 ('t') = 424 ('it')
+
+Merge #168 99 ('c') + 278 ('hi') = 425 ('chi')
+
+Merge #169 112 ('p') + 258 ('\eow ') = 426 ('p\eow ')
+
+Merge #170 112 ('p') + 108 ('l') = 427 ('pl')
+
+Merge #171 108 ('l') + 100 ('d') = 428 ('ld')
+
+Merge #172 264 ('s\eow ') + 270 ('and\eow ') = 429 ('s\eow and\eow ')
+
+Merge #173 98 ('b') + 321 ('ro') = 430 ('bro')
+
+Merge #174 111 ('o') + 302 ('se') = 431 ('ose')
+
+Merge #175 373 ('co') + 301 ('me\eow ') = 432 ('come\eow ')
+
+Merge #176 97 ('a') + 262 ('n\eow ') = 433 ('an\eow ')
+
+Merge #177 76 ('L') + 322 ('or') = 434 ('Lor')
+
+Merge #178 343 ('wh') + 269 ('en\eow ') = 435 ('when\eow ')
+
+Merge #179 336 (';\eow ') + 270 ('and\eow ') = 436 (';\eow and\eow ')
+
+Merge #180 310 ('ma') + 412 ('de\eow ') = 437 ('made\eow ')
+
+Merge #181 118 ('v') + 317 ('an') = 438 ('van')
+
+Merge #182 431 ('ose') + 112 ('p') = 439 ('osep')
+
+Merge #183 74 ('J') + 439 ('osep') = 440 ('Josep')
+
+Merge #184 115 ('s') + 268 ('er') = 441 ('ser')
+
+Merge #185 441 ('ser') + 438 ('van') = 442 ('servan')
+
+Merge #186 63 ('?') + 257 ('\eos') = 443 ('?\eos')
+
+Merge #187 116 ('t') + 268 ('er') = 444 ('ter')
+
+Merge #188 390 ('gi') + 306 ('ve\eow ') = 445 ('give\eow ')
+
+Merge #189 58 (':') + 53 ('5') = 446 (':5')
+
+Merge #190 103 ('g') + 101 ('e') = 447 ('ge')
+
+Merge #191 115 ('s') + 265 (',\eow ') = 448 ('s,\eow ')
+
+Merge #192 418 ('whi') + 394 ('ch\eow ') = 449 ('which\eow ')
+
+Merge #193 108 ('l') + 270 ('and\eow ') = 450 ('land\eow ')
+
+Merge #194 303 ('on') + 259 ('e\eow ') = 451 ('one\eow ')
+
+Merge #195 71 ('G') + 396 ('od\eow ') = 452 ('God\eow ')
+
+Merge #196 65 ('A') + 415 ('bra') = 453 ('Abra')
+
+Merge #197 421 ('\eow Th') + 269 ('en\eow ') = 454 ('\eow Then\eow ')
+
+Merge #198 114 ('r') + 105 ('i') = 455 ('ri')
+
+Merge #199 115 ('s') + 105 ('i') = 456 ('si')
+
+Merge #200 116 ('t') + 356 ('oo') = 457 ('too')
+
+Merge #201 304 ('the') + 296 ('m\eow ') = 458 ('them\eow ')
+
+Merge #202 101 ('e') + 101 ('e') = 459 ('ee')
+
+Merge #203 114 ('r') + 117 ('u') = 460 ('ru')
+
+Merge #204 457 ('too') + 360 ('k\eow ') = 461 ('took\eow ')
+
+Merge #205 104 ('h') + 298 ('er\eow ') = 462 ('her\eow ')
+
+Merge #206 108 ('l') + 259 ('e\eow ') = 463 ('le\eow ')
+
+Merge #207 118 ('v') + 269 ('en\eow ') = 464 ('ven\eow ')
+
+Merge #208 115 ('s') + 299 ('he\eow ') = 465 ('she\eow ')
+
+Merge #209 309 ('fo') + 114 ('r') = 466 ('for')
+
+Merge #210 101 ('e') + 108 ('l') = 467 ('el')
+
+Merge #211 319 ('on\eow ') + 267 ('the\eow ') = 468 ('on\eow the\eow ')
+
+Merge #212 273 ('ou') + 266 ('t\eow ') = 469 ('out\eow ')
+
+Merge #213 104 ('h') + 265 (',\eow ') = 470 ('h,\eow ')
+
+Merge #214 115 ('s') + 271 ('o\eow ') = 471 ('so\eow ')
+
+Merge #215 291 ('\eow And\eow ') + 267 ('the\eow ') = 472 ('\eow And\eow the\eow ')
+
+Merge #216 357 ('fa') + 382 ('ther\eow ') = 473 ('father\eow ')
+
+Merge #217 291 ('\eow And\eow ') + 299 ('he\eow ') = 474 ('\eow And\eow he\eow ')
+
+Merge #218 313 ('ac') + 259 ('e\eow ') = 475 ('ace\eow ')
+
+Merge #219 101 ('e') + 261 ('d\eow ') = 476 ('ed\eow ')
+
+Merge #220 118 ('v') + 312 ('ing\eow ') = 477 ('ving\eow ')
+
+Merge #221 329 ('ther') + 259 ('e\eow ') = 478 ('there\eow ')
+
+Merge #222 97 ('a') + 264 ('s\eow ') = 479 ('as\eow ')
+
+Merge #223 101 ('e') + 264 ('s\eow ') = 480 ('es\eow ')
+
+Merge #224 420 ('Jacob') + 258 ('\eow ') = 481 ('Jacob\eow ')
+
+Merge #225 377 ('all\eow ') + 267 ('the\eow ') = 482 ('all\eow the\eow ')
+
+Merge #226 58 (':') + 54 ('6') = 483 (':6')
+
+Merge #227 121 ('y') + 346 ('ear') = 484 ('year')
+
+Merge #228 116 ('t') + 119 ('w') = 485 ('tw')
+
+Merge #229 430 ('bro') + 329 ('ther') = 486 ('brother')
+
+Merge #230 333 ('will\eow ') + 353 ('be\eow ') = 487 ('will\eow be\eow ')
+
+Merge #231 98 ('b') + 279 ('y\eow ') = 488 ('by\eow ')
+
+Merge #232 108 ('l') + 279 ('y\eow ') = 489 ('ly\eow ')
+
+Merge #233 434 ('Lor') + 261 ('d\eow ') = 490 ('Lord\eow ')
+
+Merge #234 117 ('u') + 423 ('nd') = 491 ('und')
+
+Merge #235 103 ('g') + 258 ('\eow ') = 492 ('g\eow ')
+
+Merge #236 115 ('s') + 266 ('t\eow ') = 493 ('st\eow ')
+
+Merge #237 57 ('9') + 287 (':1') = 494 ('9:1')
+
+Merge #238 55 ('7') + 287 (':1') = 495 ('7:1')
+
+Merge #239 56 ('8') + 287 (':1') = 496 ('8:1')
+
+Merge #240 53 ('5') + 287 (':1') = 497 ('5:1')
+
+Merge #241 260 ('th') + 338 ('is\eow ') = 498 ('this\eow ')
+
+Merge #242 103 ('g') + 271 ('o\eow ') = 499 ('go\eow ')
+
+Merge #243 295 ('wi') + 102 ('f') = 500 ('wif')
+
+Merge #244 108 ('l') + 330 ('es') = 501 ('les')
+
+Merge #245 48 ('0') + 287 (':1') = 502 ('0:1')
+
+Merge #246 368 ('da') + 117 ('u') = 503 ('dau')
+
+Merge #247 503 ('dau') + 361 ('gh') = 504 ('daugh')
+
+Merge #248 98 ('b') + 384 ('ir') = 505 ('bir')
+
+Merge #249 357 ('fa') + 329 ('ther') = 506 ('father')
+
+Merge #250 111 ('o') + 102 ('f') = 507 ('of')
+
+Merge #251 54 ('6') + 287 (':1') = 508 ('6:1')
+
+Merge #252 442 ('servan') + 116 ('t') = 509 ('servant')
+
+Merge #253 108 ('l') + 97 ('a') = 510 ('la')
+
+Merge #254 59 (';') + 276 ('
+Ge\eow ') = 511 (';
+Ge\eow ')
+
+Merge #255 335 ('I\eow ') + 333 ('will\eow ') = 512 ('I\eow will\eow ')
+
+Merge #256 349 (':\eow ') + 270 ('and\eow ') = 513 (':\eow and\eow ')
+
+Merge #257 102 ('f') + 413 ('ter\eow ') = 514 ('fter\eow ')
+
+Merge #258 104 ('h') + 268 ('er') = 515 ('her')
+
+Merge #259 273 ('ou') + 281 ('r\eow ') = 516 ('our\eow ')
+
+Merge #260 361 ('gh') + 266 ('t\eow ') = 517 ('ght\eow ')
+
+Merge #261 403 ('ev') + 268 ('er') = 518 ('ever')
+
+Merge #262 425 ('chi') + 428 ('ld') = 519 ('child')
+
+Merge #263 258 ('\eow ') + 83 ('S') = 520 ('\eow S')
+
+Merge #264 97 ('a') + 98 ('b') = 521 ('ab')
+
+Merge #265 100 ('d') + 289 ('ea') = 522 ('dea')
+
+Merge #266 310 ('ma') + 262 ('n\eow ') = 523 ('man\eow ')
+
+Merge #267 58 (':') + 57 ('9') = 524 (':9')
+
+Merge #268 58 (':') + 55 ('7') = 525 (':7')
+
+Merge #269 58 (':') + 56 ('8') = 526 (':8')
+
+Merge #270 111 ('o') + 100 ('d') = 527 ('od')
+
+Merge #271 98 ('b') + 313 ('ac') = 528 ('bac')
+
+Merge #272 58 (':') + 276 ('
+Ge\eow ') = 529 (':
+Ge\eow ')
+
+Merge #273 343 ('wh') + 271 ('o\eow ') = 530 ('who\eow ')
+
+Merge #274 57 ('9') + 297 (':2') = 531 ('9:2')
+
+Merge #275 370 ('ta') + 387 ('ke\eow ') = 532 ('take\eow ')
+
+Merge #276 363 ('le') + 266 ('t\eow ') = 533 ('let\eow ')
+
+Merge #277 97 ('a') + 514 ('fter\eow ') = 534 ('after\eow ')
+
+Merge #278 107 ('k') + 312 ('ing\eow ') = 535 ('king\eow ')
+
+Merge #279 440 ('Josep') + 315 ('h\eow ') = 536 ('Joseph\eow ')
+
+Merge #280 55 ('7') + 297 (':2') = 537 ('7:2')
+
+Merge #281 453 ('Abra') + 286 ('ha') = 538 ('Abraha')
+
+Merge #282 108 ('l') + 111 ('o') = 539 ('lo')
+
+Merge #283 117 ('u') + 362 ('se\eow ') = 540 ('use\eow ')
+
+Merge #284 102 ('f') + 105 ('i') = 541 ('fi')
+
+Merge #285 119 ('w') + 258 ('\eow ') = 542 ('w\eow ')
+
+Merge #286 258 ('\eow ') + 78 ('N') = 543 ('\eow N')
+
+Merge #287 119 ('w') + 322 ('or') = 544 ('wor')
+
+Merge #288 278 ('hi') + 109 ('m') = 545 ('him')
+
+Merge #289 108 ('l') + 261 ('d\eow ') = 546 ('ld\eow ')
+
+Merge #290 100 ('d') + 105 ('i') = 547 ('di')
+
+Merge #291 302 ('se') + 110 ('n') = 548 ('sen')
+
+Merge #292 327 ('be') + 466 ('for') = 549 ('befor')
+
+Merge #293 549 ('befor') + 259 ('e\eow ') = 550 ('before\eow ')
+
+Merge #294 53 ('5') + 297 (':2') = 551 ('5:2')
+
+Merge #295 324 ('ca') + 540 ('use\eow ') = 552 ('cause\eow ')
+
+Merge #296 286 ('ha') + 264 ('s\eow ') = 553 ('has\eow ')
+
+Merge #297 117 ('u') + 426 ('p\eow ') = 554 ('up\eow ')
+
+Merge #298 49 ('1') + 287 (':1') = 555 ('1:1')
+
+Merge #299 121 ('y') + 112 ('p') = 556 ('yp')
+
+Merge #300 69 ('E') + 103 ('g') = 557 ('Eg')
+
+Merge #301 557 ('Eg') + 556 ('yp') = 558 ('Egyp')
+
+Merge #302 51 ('3') + 287 (':1') = 559 ('3:1')
+
+Merge #303 265 (',\eow ') + 267 ('the\eow ') = 560 (',\eow the\eow ')
+
+Merge #304 50 ('2') + 287 (':1') = 561 ('2:1')
+
+Merge #305 52 ('4') + 287 (':1') = 562 ('4:1')
+
+Merge #306 116 ('t') + 116 ('t') = 563 ('tt')
+
+Merge #307 103 ('g') + 391 ('rea') = 564 ('grea')
+
+Merge #308 310 ('ma') + 279 ('y\eow ') = 565 ('may\eow ')
+
+Merge #309 49 ('1') + 297 (':2') = 566 ('1:2')
+
+Merge #310 80 ('P') + 286 ('ha') = 567 ('Pha')
+
+Merge #311 97 ('a') + 109 ('m') = 568 ('am')
+
+Merge #312 399 ('na') + 301 ('me\eow ') = 569 ('name\eow ')
+
+Merge #313 567 ('Pha') + 320 ('ra') = 570 ('Phara')
+
+Merge #314 570 ('Phara') + 111 ('o') = 571 ('Pharao')
+
+Merge #315 307 ('wa') + 279 ('y\eow ') = 572 ('way\eow ')
+
+Merge #316 286 ('ha') + 266 ('t\eow ') = 573 ('hat\eow ')
+
+Merge #317 110 ('n') + 271 ('o\eow ') = 574 ('no\eow ')
+
+Merge #318 103 ('g') + 356 ('oo') = 575 ('goo')
+
+Merge #319 115 ('s') + 319 ('on\eow ') = 576 ('son\eow ')
+
+Merge #320 111 ('o') + 118 ('v') = 577 ('ov')
+
+Merge #321 528 ('bac') + 360 ('k\eow ') = 578 ('back\eow ')
+
+Merge #322 346 ('ear') + 260 ('th') = 579 ('earth')
+
+Merge #323 289 ('ea') + 281 ('r\eow ') = 580 ('ear\eow ')
+
+Merge #324 304 ('the') + 362 ('se\eow ') = 581 ('these\eow ')
+
+Merge #325 519 ('child') + 114 ('r') = 582 ('childr')
+
+Merge #326 327 ('be') + 552 ('cause\eow ') = 583 ('because\eow ')
+
+Merge #327 520 ('\eow S') + 271 ('o\eow ') = 584 ('\eow So\eow ')
+
+Merge #328 111 ('o') + 97 ('a') = 585 ('oa')
+
+Merge #329 52 ('4') + 297 (':2') = 586 ('4:2')
+
+Merge #330 261 ('d\eow ') + 270 ('and\eow ') = 587 ('d\eow and\eow ')
+
+Merge #331 293 ('sa') + 542 ('w\eow ') = 588 ('saw\eow ')
+
+Merge #332 352 ('li') + 477 ('ving\eow ') = 589 ('living\eow ')
+
+Merge #333 121 ('y') + 265 (',\eow ') = 590 ('y,\eow ')
+
+Merge #334 543 ('\eow N') + 422 ('ow\eow ') = 591 ('\eow Now\eow ')
+
+Merge #335 119 ('w') + 259 ('e\eow ') = 592 ('we\eow ')
+
+Merge #336 335 ('I\eow ') + 379 ('have\eow ') = 593 ('I\eow have\eow ')
+
+Merge #337 116 ('t') + 265 (',\eow ') = 594 ('t,\eow ')
+
+Merge #338 54 ('6') + 297 (':2') = 595 ('6:2')
+
+Merge #339 97 ('a') + 350 ('ga') = 596 ('aga')
+
+Merge #340 501 ('les') + 115 ('s') = 597 ('less')
+
+Merge #341 104 ('h') + 273 ('ou') = 598 ('hou')
+
+Merge #342 450 ('land\eow ') + 280 ('of\eow ') = 599 ('land\eow of\eow ')
+
+Merge #343 98 ('b') + 597 ('less') = 600 ('bless')
+
+Merge #344 98 ('b') + 342 ('ut\eow ') = 601 ('but\eow ')
+
+Merge #345 273 ('ou') + 110 ('n') = 602 ('oun')
+
+Merge #346 371 ('came\eow ') + 282 ('to\eow ') = 603 ('came\eow to\eow ')
+
+Merge #347 109 ('m') + 105 ('i') = 604 ('mi')
+
+Merge #348 334 ('ow') + 262 ('n\eow ') = 605 ('own\eow ')
+
+Merge #349 115 ('s') + 311 (',\eow and\eow ') = 606 ('s,\eow and\eow ')
+
+Merge #350 73 ('I') + 293 ('sa') = 607 ('Isa')
+
+Merge #351 607 ('Isa') + 313 ('ac') = 608 ('Isaac')
+
+Merge #352 548 ('sen') + 266 ('t\eow ') = 609 ('sent\eow ')
+
+Merge #353 115 ('s') + 104 ('h') = 610 ('sh')
+
+Merge #354 48 ('0') + 297 (':2') = 611 ('0:2')
+
+Merge #355 258 ('\eow ') + 66 ('B') = 612 ('\eow B')
+
+Merge #356 427 ('pl') + 475 ('ace\eow ') = 613 ('place\eow ')
+
+Merge #357 310 ('ma') + 387 ('ke\eow ') = 614 ('make\eow ')
+
+Merge #358 109 ('m') + 269 ('en\eow ') = 615 ('men\eow ')
+
+Merge #359 471 ('so\eow ') + 365 ('that\eow ') = 616 ('so\eow that\eow ')
+
+Merge #360 443 ('?\eos') + 276 ('
+Ge\eow ') = 617 ('?\eos
+Ge\eow ')
+
+Merge #361 69 ('E') + 293 ('sa') = 618 ('Esa')
+
+Merge #362 618 ('Esa') + 117 ('u') = 619 ('Esau')
+
+Merge #363 111 ('o') + 281 ('r\eow ') = 620 ('or\eow ')
+
+Merge #364 518 ('ever') + 279 ('y\eow ') = 621 ('every\eow ')
+
+Merge #365 307 ('wa') + 444 ('ter') = 622 ('water')
+
+Merge #366 101 ('e') + 265 (',\eow ') = 623 ('e,\eow ')
+
+Merge #367 44 (',') + 276 ('
+Ge\eow ') = 624 (',
+Ge\eow ')
+
+Merge #368 97 ('a') + 320 ('ra') = 625 ('ara')
+
+Merge #369 98 ('b') + 97 ('a') = 626 ('ba')
+
+Merge #370 56 ('8') + 297 (':2') = 627 ('8:2')
+
+Merge #371 504 ('daugh') + 444 ('ter') = 628 ('daughter')
+
+Merge #372 564 ('grea') + 266 ('t\eow ') = 629 ('great\eow ')
+
+Merge #373 538 ('Abraha') + 296 ('m\eow ') = 630 ('Abraham\eow ')
+
+Merge #374 99 ('c') + 107 ('k') = 631 ('ck')
+
+Merge #375 330 ('es') + 266 ('t\eow ') = 632 ('est\eow ')
+
+Merge #376 317 ('an') + 97 ('a') = 633 ('ana')
+
+Merge #377 260 ('th') + 312 ('ing\eow ') = 634 ('thing\eow ')
+
+Merge #378 49 ('1') + 332 (':3') = 635 ('1:3')
+
+Merge #379 302 ('se') + 108 ('l') = 636 ('sel')
+
+Merge #380 294 ('ing') + 265 (',\eow ') = 637 ('ing,\eow ')
+
+Merge #381 491 ('und') + 375 ('re') = 638 ('undre')
+
+Merge #382 104 ('h') + 638 ('undre') = 639 ('hundre')
+
+Merge #383 352 ('li') + 102 ('f') = 640 ('lif')
+
+Merge #384 612 ('\eow B') + 342 ('ut\eow ') = 641 ('\eow But\eow ')
+
+Merge #385 278 ('hi') + 417 ('m,\eow ') = 642 ('him,\eow ')
+
+Merge #386 112 ('p') + 455 ('ri') = 643 ('pri')
+
+Merge #387 368 ('da') + 121 ('y') = 644 ('day')
+
+Merge #388 327 ('be') + 371 ('came\eow ') = 645 ('became\eow ')
+
+Merge #389 367 ('ti') + 303 ('on') = 646 ('tion')
+
+Merge #390 119 ('w') + 111 ('o') = 647 ('wo')
+
+Merge #391 104 ('h') + 289 ('ea') = 648 ('hea')
+
+Merge #392 112 ('p') + 101 ('e') = 649 ('pe')
+
+Merge #393 290 ('you') + 110 ('n') = 650 ('youn')
+
+Merge #394 330 ('es') + 116 ('t') = 651 ('est')
+
+Merge #395 50 ('2') + 297 (':2') = 652 ('2:2')
+
+Merge #396 111 ('o') + 296 ('m\eow ') = 653 ('om\eow ')
+
+Merge #397 370 ('ta') + 107 ('k') = 654 ('tak')
+
+Merge #398 303 ('on') + 101 ('e') = 655 ('one')
+
+Merge #399 505 ('bir') + 316 ('th\eow ') = 656 ('birth\eow ')
+
+Merge #400 48 ('0') + 291 ('\eow And\eow ') = 657 ('0\eow And\eow ')
+
+Merge #401 97 ('a') + 296 ('m\eow ') = 658 ('am\eow ')
+
+Merge #402 474 ('\eow And\eow he\eow ') + 354 ('said,\eow ') = 659 ('\eow And\eow he\eow said,\eow ')
+
+Merge #403 484 ('year') + 264 ('s\eow ') = 660 ('years\eow ')
+
+Merge #404 100 ('d') + 271 ('o\eow ') = 661 ('do\eow ')
+
+Merge #405 109 ('m') + 322 ('or') = 662 ('mor')
+
+Merge #406 582 ('childr') + 269 ('en\eow ') = 663 ('children\eow ')
+
+Merge #407 447 ('ge') + 266 ('t\eow ') = 664 ('get\eow ')
+
+Merge #408 104 ('h') + 111 ('o') = 665 ('ho')
+
+Merge #409 270 ('and\eow ') + 267 ('the\eow ') = 666 ('and\eow the\eow ')
+
+Merge #410 361 ('gh') + 116 ('t') = 667 ('ght')
+
+Merge #411 293 ('sa') + 121 ('y') = 668 ('say')
+
+Merge #412 500 ('wif') + 259 ('e\eow ') = 669 ('wife\eow ')
+
+Merge #413 117 ('u') + 264 ('s\eow ') = 670 ('us\eow ')
+
+Merge #414 367 ('ti') + 319 ('on\eow ') = 671 ('tion\eow ')
+
+Merge #415 346 ('ear') + 316 ('th\eow ') = 672 ('earth\eow ')
+
+Merge #416 485 ('tw') + 271 ('o\eow ') = 673 ('two\eow ')
+
+Merge #417 327 ('be') + 269 ('en\eow ') = 674 ('been\eow ')
+
+Merge #418 308 ('his\eow ') + 486 ('brother') = 675 ('his\eow brother')
+
+Merge #419 116 ('t') + 279 ('y\eow ') = 676 ('ty\eow ')
+
+Merge #420 110 ('n') + 101 ('e') = 677 ('ne')
+
+Merge #421 105 ('i') + 108 ('l') = 678 ('il')
+
+Merge #422 101 ('e') + 112 ('p') = 679 ('ep')
+
+Merge #423 390 ('gi') + 464 ('ven\eow ') = 680 ('given\eow ')
+
+Merge #424 108 ('l') + 317 ('an') = 681 ('lan')
+
+Merge #425 104 ('h') + 374 (''s\eow ') = 682 ('h's\eow ')
+
+Merge #426 111 ('o') + 382 ('ther\eow ') = 683 ('other\eow ')
+
+Merge #427 49 ('1') + 291 ('\eow And\eow ') = 684 ('1\eow And\eow ')
+
+Merge #428 649 ('pe') + 111 ('o') = 685 ('peo')
+
+Merge #429 117 ('u') + 114 ('r') = 686 ('ur')
+
+Merge #430 101 ('e') + 266 ('t\eow ') = 687 ('et\eow ')
+
+Merge #431 375 ('re') + 259 ('e\eow ') = 688 ('ree\eow ')
+
+Merge #432 302 ('se') + 464 ('ven\eow ') = 689 ('seven\eow ')
+
+Merge #433 97 ('a') + 572 ('way\eow ') = 690 ('away\eow ')
+
+Merge #434 381 ('son') + 401 ('s\eow of\eow ') = 691 ('sons\eow of\eow ')
+
+Merge #435 100 ('d') + 605 ('own\eow ') = 692 ('down\eow ')
+
+Merge #436 105 ('i') + 277 ('f\eow ') = 693 ('if\eow ')
+
+Merge #437 310 ('ma') + 110 ('n') = 694 ('man')
+
+Merge #438 67 ('C') + 633 ('ana') = 695 ('Cana')
+
+Merge #439 82 ('R') + 101 ('e') = 696 ('Re')
+
+Merge #440 76 ('L') + 521 ('ab') = 697 ('Lab')
+
+Merge #441 304 ('the') + 109 ('m') = 698 ('them')
+
+Merge #442 109 ('m') + 314 ('en') = 699 ('men')
+
+Merge #443 107 ('k') + 459 ('ee') = 700 ('kee')
+
+Merge #444 50 ('2') + 291 ('\eow And\eow ') = 701 ('2\eow And\eow ')
+
+Merge #445 359 ('me') + 265 (',\eow ') = 702 ('me,\eow ')
+
+Merge #446 54 ('6') + 332 (':3') = 703 ('6:3')
+
+Merge #447 267 ('the\eow ') + 569 ('name\eow ') = 704 ('the\eow name\eow ')
+
+Merge #448 577 ('ov') + 298 ('er\eow ') = 705 ('over\eow ')
+
+Merge #449 260 ('th') + 294 ('ing') = 706 ('thing')
+
+Merge #450 51 ('3') + 291 ('\eow And\eow ') = 707 ('3\eow And\eow ')
+
+Merge #451 388 ('from\eow ') + 267 ('the\eow ') = 708 ('from\eow the\eow ')
+
+Merge #452 325 ('for\eow ') + 267 ('the\eow ') = 709 ('for\eow the\eow ')
+
+Merge #453 83 ('S') + 625 ('ara') = 710 ('Sara')
+
+Merge #454 99 ('c') + 602 ('oun') = 711 ('coun')
+
+Merge #455 100 ('d') + 111 ('o') = 712 ('do')
+
+Merge #456 117 ('u') + 115 ('s') = 713 ('us')
+
+Merge #457 52 ('4') + 291 ('\eow And\eow ') = 714 ('4\eow And\eow ')
+
+Merge #458 397 ('went\eow ') + 319 ('on\eow ') = 715 ('went\eow on\eow ')
+
+Merge #459 103 ('g') + 111 ('o') = 716 ('go')
+
+Merge #460 119 ('w') + 573 ('hat\eow ') = 717 ('what\eow ')
+
+Merge #461 53 ('5') + 291 ('\eow And\eow ') = 718 ('5\eow And\eow ')
+
+Merge #462 299 ('he\eow ') + 331 ('was\eow ') = 719 ('he\eow was\eow ')
+
+Merge #463 315 ('h\eow ') + 270 ('and\eow ') = 720 ('h\eow and\eow ')
+
+Merge #464 280 ('of\eow ') + 308 ('his\eow ') = 721 ('of\eow his\eow ')
+
+Merge #465 367 ('ti') + 300 ('ll\eow ') = 722 ('till\eow ')
+
+Merge #466 76 ('L') + 687 ('et\eow ') = 723 ('Let\eow ')
+
+Merge #467 442 ('servan') + 266 ('t\eow ') = 724 ('servant\eow ')
+
+Merge #468 102 ('f') + 539 ('lo') = 725 ('flo')
+
+Merge #469 83 ('S') + 398 ('he') = 726 ('She')
+
+Merge #470 55 ('7') + 332 (':3') = 727 ('7:3')
+
+Merge #471 116 ('t') + 114 ('r') = 728 ('tr')
+
+Merge #472 299 ('he\eow ') + 364 ('had\eow ') = 729 ('he\eow had\eow ')
+
+Merge #473 507 ('of') + 272 ('\eow G') = 730 ('of\eow G')
+
+Merge #474 110 ('n') + 422 ('ow\eow ') = 731 ('now\eow ')
+
+Merge #475 49 ('1') + 409 (':4') = 732 ('1:4')
+
+Merge #476 103 ('g') + 376 ('ot\eow ') = 733 ('got\eow ')
+
+Merge #477 57 ('9') + 332 (':3') = 734 ('9:3')
+
+Merge #478 304 ('the') + 417 ('m,\eow ') = 735 ('them,\eow ')
+
+Merge #479 547 ('di') + 261 ('d\eow ') = 736 ('did\eow ')
+
+Merge #480 264 ('s\eow ') + 348 ('of\eow the\eow ') = 737 ('s\eow of\eow the\eow ')
+
+Merge #481 264 ('s\eow ') + 282 ('to\eow ') = 738 ('s\eow to\eow ')
+
+Merge #482 108 ('l') + 356 ('oo') = 739 ('loo')
+
+Merge #483 115 ('s') + 111 ('o') = 740 ('so')
+
+Merge #484 101 ('e') + 311 (',\eow and\eow ') = 741 ('e,\eow and\eow ')
+
+Merge #485 303 ('on') + 492 ('g\eow ') = 742 ('ong\eow ')
+
+Merge #486 115 ('s') + 398 ('he') = 743 ('she')
+
+Merge #487 115 ('s') + 112 ('p') = 744 ('sp')
+
+Merge #488 267 ('the\eow ') + 490 ('Lord\eow ') = 745 ('the\eow Lord\eow ')
+
+Merge #489 118 ('v') + 268 ('er') = 746 ('ver')
+
+Merge #490 598 ('hou') + 302 ('se') = 747 ('house')
+
+Merge #491 101 ('e') + 260 ('th') = 748 ('eth')
+
+Merge #492 54 ('6') + 291 ('\eow And\eow ') = 749 ('6\eow And\eow ')
+
+Merge #493 110 ('n') + 334 ('ow') = 750 ('now')
+
+Merge #494 344 ('\eow Gen\eow 2') + 52 ('4') = 751 ('\eow Gen\eow 24')
+
+Merge #495 103 ('g') + 320 ('ra') = 752 ('gra')
+
+Merge #496 695 ('Cana') + 317 ('an') = 753 ('Canaan')
+
+Merge #497 383 ('gave\eow ') + 402 ('him\eow ') = 754 ('gave\eow him\eow ')
+
+Merge #498 427 ('pl') + 313 ('ac') = 755 ('plac')
+
+Merge #499 56 ('8') + 291 ('\eow And\eow ') = 756 ('8\eow And\eow ')
+
+Merge #500 284 ('in') + 282 ('to\eow ') = 757 ('into\eow ')
+
+Merge #501 322 ('or') + 100 ('d') = 758 ('ord')
+
+Merge #502 102 ('f') + 117 ('u') = 759 ('fu')
+
+Merge #503 103 ('g') + 259 ('e\eow ') = 760 ('ge\eow ')
+
+Merge #504 101 ('e') + 121 ('y') = 761 ('ey')
+
+Merge #505 563 ('tt') + 463 ('le\eow ') = 762 ('ttle\eow ')
+
+Merge #506 108 ('l') + 108 ('l') = 763 ('ll')
+
+Merge #507 101 ('e') + 292 ('l\eow ') = 764 ('el\eow ')
+
+Merge #508 110 ('n') + 105 ('i') = 765 ('ni')
+
+Merge #509 100 ('d') + 391 ('rea') = 766 ('drea')
+
+Merge #510 101 ('e') + 269 ('en\eow ') = 767 ('een\eow ')
+
+Merge #511 73 ('I') + 115 ('s') = 768 ('Is')
+
+Merge #512 608 ('Isaac') + 258 ('\eow ') = 769 ('Isaac\eow ')
+
+Merge #513 488 ('by\eow ') + 267 ('the\eow ') = 770 ('by\eow the\eow ')
+
+Merge #514 443 ('?\eos') + 258 ('\eow ') = 771 ('?\eos\eow ')
+
+Merge #515 432 ('come\eow ') + 282 ('to\eow ') = 772 ('come\eow to\eow ')
+
+Merge #516 55 ('7') + 291 ('\eow And\eow ') = 773 ('7\eow And\eow ')
+
+Merge #517 395 ('st') + 268 ('er') = 774 ('ster')
+
+Merge #518 639 ('hundre') + 587 ('d\eow and\eow ') = 775 ('hundred\eow and\eow ')
+
+Merge #519 407 ('are\eow ') + 267 ('the\eow ') = 776 ('are\eow the\eow ')
+
+Merge #520 507 ('of') + 102 ('f') = 777 ('off')
+
+Merge #521 82 ('R') + 313 ('ac') = 778 ('Rac')
+
+Merge #522 600 ('bless') + 312 ('ing\eow ') = 779 ('blessing\eow ')
+
+Merge #523 654 ('tak') + 269 ('en\eow ') = 780 ('taken\eow ')
+
+Merge #524 473 ('father\eow ') + 280 ('of\eow ') = 781 ('father\eow of\eow ')
+
+Merge #525 111 ('o') + 362 ('se\eow ') = 782 ('ose\eow ')
+
+Merge #526 506 ('father') + 374 (''s\eow ') = 783 ('father's\eow ')
+
+Merge #527 260 ('th') + 269 ('en\eow ') = 784 ('then\eow ')
+
+Merge #528 778 ('Rac') + 398 ('he') = 785 ('Rache')
+
+Merge #529 430 ('bro') + 382 ('ther\eow ') = 786 ('brother\eow ')
+
+Merge #530 111 ('o') + 546 ('ld\eow ') = 787 ('old\eow ')
+
+Merge #531 343 ('wh') + 653 ('om\eow ') = 788 ('whom\eow ')
+
+Merge #532 334 ('ow') + 110 ('n') = 789 ('own')
+
+Merge #533 399 ('na') + 359 ('me') = 790 ('name')
+
+Merge #534 328 ('you\eow ') + 407 ('are\eow ') = 791 ('you\eow are\eow ')
+
+Merge #535 302 ('se') + 476 ('ed\eow ') = 792 ('seed\eow ')
+
+Merge #536 504 ('daugh') + 413 ('ter\eow ') = 793 ('daughter\eow ')
+
+Merge #537 522 ('dea') + 316 ('th\eow ') = 794 ('death\eow ')
+
+Merge #538 102 ('f') + 475 ('ace\eow ') = 795 ('face\eow ')
+
+Merge #539 389 ('in\eow the\eow ') + 599 ('land\eow of\eow ') = 796 ('in\eow the\eow land\eow of\eow ')
+
+Merge #540 110 ('n') + 111 ('o') = 797 ('no')
+
+Merge #541 768 ('Is') + 320 ('ra') = 798 ('Isra')
+
+Merge #542 116 ('t') + 111 ('o') = 799 ('to')
+
+Merge #543 99 ('c') + 259 ('e\eow ') = 800 ('ce\eow ')
+
+Merge #544 282 ('to\eow ') + 353 ('be\eow ') = 801 ('to\eow be\eow ')
+
+Merge #545 405 ('it\eow ') + 331 ('was\eow ') = 802 ('it\eow was\eow ')
+
+Merge #546 118 ('v') + 101 ('e') = 803 ('ve')
+
+Merge #547 522 ('dea') + 260 ('th') = 804 ('death')
+
+Merge #548 290 ('you') + 265 (',\eow ') = 805 ('you,\eow ')
+
+Merge #549 302 ('se') + 259 ('e\eow ') = 806 ('see\eow ')
+
+Merge #550 267 ('the\eow ') + 781 ('father\eow of\eow ') = 807 ('the\eow father\eow of\eow ')
+
+Merge #551 328 ('you\eow ') + 333 ('will\eow ') = 808 ('you\eow will\eow ')
+
+Merge #552 268 ('er') + 97 ('a') = 809 ('era')
+
+Merge #553 335 ('I\eow ') + 658 ('am\eow ') = 810 ('I\eow am\eow ')
+
+Merge #554 596 ('aga') + 284 ('in') = 811 ('again')
+
+Merge #555 354 ('said,\eow ') + 87 ('W') = 812 ('said,\eow W')
+
+Merge #556 571 ('Pharao') + 315 ('h\eow ') = 813 ('Pharaoh\eow ')
+
+Merge #557 328 ('you\eow ') + 270 ('and\eow ') = 814 ('you\eow and\eow ')
+
+Merge #558 354 ('said,\eow ') + 84 ('T') = 815 ('said,\eow T')
+
+Merge #559 700 ('kee') + 426 ('p\eow ') = 816 ('keep\eow ')
+
+Merge #560 368 ('da') + 279 ('y\eow ') = 817 ('day\eow ')
+
+Merge #561 109 ('m') + 372 ('ent\eow ') = 818 ('ment\eow ')
+
+Merge #562 286 ('ha') + 423 ('nd') = 819 ('hand')
+
+Merge #563 49 ('1') + 446 (':5') = 820 ('1:5')
+
+Merge #564 116 ('t') + 264 ('s\eow ') = 821 ('ts\eow ')
+
+Merge #565 511 (';
+Ge\eow ') + 52 ('4') = 822 (';
+Ge\eow 4')
+
+Merge #566 308 ('his\eow ') + 381 ('son') = 823 ('his\eow son')
+
+Merge #567 97 ('a') + 103 ('g') = 824 ('ag')
+
+Merge #568 118 ('v') + 314 ('en') = 825 ('ven')
+
+Merge #569 99 ('c') + 108 ('l') = 826 ('cl')
+
+Merge #570 115 ('s') + 369 ('.\eos
+Ge\eow 4') = 827 ('s.\eos
+Ge\eow 4')
+
+Merge #571 558 ('Egyp') + 116 ('t') = 828 ('Egypt')
+
+Merge #572 274 ('\eow Gen\eow ') + 53 ('5') = 829 ('\eow Gen\eow 5')
+
+Merge #573 668 ('say') + 637 ('ing,\eow ') = 830 ('saying,\eow ')
+
+Merge #574 48 ('0') + 332 (':3') = 831 ('0:3')
+
+Merge #575 328 ('you\eow ') + 379 ('have\eow ') = 832 ('you\eow have\eow ')
+
+Merge #576 99 ('c') + 671 ('tion\eow ') = 833 ('ction\eow ')
+
+Merge #577 114 ('r') + 273 ('ou') = 834 ('rou')
+
+Merge #578 366 ('.\eos
+Ge\eow 2') + 52 ('4') = 835 ('.\eos
+Ge\eow 24')
+
+Merge #579 425 ('chi') + 101 ('e') = 836 ('chie')
+
+Merge #580 109 ('m') + 289 ('ea') = 837 ('mea')
+
+Merge #581 711 ('coun') + 728 ('tr') = 838 ('countr')
+
+Merge #582 307 ('wa') + 121 ('y') = 839 ('way')
+
+Merge #583 640 ('lif') + 259 ('e\eow ') = 840 ('life\eow ')
+
+Merge #584 294 ('ing') + 45 ('-') = 841 ('ing-')
+
+Merge #585 544 ('wor') + 100 ('d') = 842 ('word')
+
+Merge #586 299 ('he\eow ') + 383 ('gave\eow ') = 843 ('he\eow gave\eow ')
+
+Merge #587 102 ('f') + 384 ('ir') = 844 ('fir')
+
+Merge #588 305 ('in\eow ') + 308 ('his\eow ') = 845 ('in\eow his\eow ')
+
+Merge #589 99 ('c') + 117 ('u') = 846 ('cu')
+
+Merge #590 663 ('children\eow ') + 280 ('of\eow ') = 847 ('children\eow of\eow ')
+
+Merge #591 261 ('d\eow ') + 280 ('of\eow ') = 848 ('d\eow of\eow ')
+
+Merge #592 273 ('ou') + 114 ('r') = 849 ('our')
+
+Merge #593 119 ('w') + 273 ('ou') = 850 ('wou')
+
+Merge #594 116 ('t') + 789 ('own') = 851 ('town')
+
+Merge #595 472 ('\eow And\eow the\eow ') + 490 ('Lord\eow ') = 852 ('\eow And\eow the\eow Lord\eow ')
+
+Merge #596 100 ('d') + 101 ('e') = 853 ('de')
+
+Merge #597 115 ('s') + 322 ('or') = 854 ('sor')
+
+Merge #598 112 ('p') + 104 ('h') = 855 ('ph')
+
+Merge #599 100 ('d') + 451 ('one\eow ') = 856 ('done\eow ')
+
+Merge #600 351 ('with\eow ') + 267 ('the\eow ') = 857 ('with\eow the\eow ')
+
+Merge #601 744 ('sp') + 114 ('r') = 858 ('spr')
+
+Merge #602 404 ('said\eow to\eow ') + 642 ('him,\eow ') = 859 ('said\eow to\eow him,\eow ')
+
+Merge #603 97 ('a') + 108 ('l') = 860 ('al')
+
+Merge #604 280 ('of\eow ') + 347 ('my\eow ') = 861 ('of\eow my\eow ')
+
+Merge #605 578 ('back\eow ') + 282 ('to\eow ') = 862 ('back\eow to\eow ')
+
+Merge #606 78 ('N') + 585 ('oa') = 863 ('Noa')
+
+Merge #607 116 ('t') + 121 ('y') = 864 ('ty')
+
+Merge #608 114 ('r') + 632 ('est\eow ') = 865 ('rest\eow ')
+
+Merge #609 485 ('tw') + 767 ('een\eow ') = 866 ('tween\eow ')
+
+Merge #610 51 ('3') + 297 (':2') = 867 ('3:2')
+
+Merge #611 286 ('ha') + 110 ('n') = 868 ('han')
+
+Merge #612 327 ('be') + 866 ('tween\eow ') = 869 ('between\eow ')
+
+Merge #613 48 ('0') + 340 ('\eow Gen\eow 3') = 870 ('0\eow Gen\eow 3')
+
+Merge #614 288 ('\eow A') + 415 ('bra') = 871 ('\eow Abra')
+
+Merge #615 293 ('sa') + 279 ('y\eow ') = 872 ('say\eow ')
+
+Merge #616 119 ('w') + 284 ('in') = 873 ('win')
+
+Merge #617 105 ('i') + 359 ('me') = 874 ('ime')
+
+Merge #618 375 ('re') + 101 ('e') = 875 ('ree')
+
+Merge #619 435 ('when\eow ') + 299 ('he\eow ') = 876 ('when\eow he\eow ')
+
+Merge #620 112 ('p') + 268 ('er') = 877 ('per')
+
+Merge #621 309 ('fo') + 396 ('od\eow ') = 878 ('food\eow ')
+
+Merge #622 309 ('fo') + 527 ('od') = 879 ('food')
+
+Merge #623 57 ('9') + 291 ('\eow And\eow ') = 880 ('9\eow And\eow ')
+
+Merge #624 500 ('wif') + 101 ('e') = 881 ('wife')
+
+Merge #625 110 ('n') + 312 ('ing\eow ') = 882 ('ning\eow ')
+
+Merge #626 50 ('2') + 332 (':3') = 883 ('2:3')
+
+Merge #627 112 ('p') + 363 ('le') = 884 ('ple')
+
+Merge #628 725 ('flo') + 631 ('ck') = 885 ('flock')
+
+Merge #629 681 ('lan') + 100 ('d') = 886 ('land')
+
+Merge #630 650 ('youn') + 492 ('g\eow ') = 887 ('young\eow ')
+
+Merge #631 302 ('se') + 101 ('e') = 888 ('see')
+
+Merge #632 391 ('rea') + 100 ('d') = 889 ('read')
+
+Merge #633 76 ('L') + 289 ('ea') = 890 ('Lea')
+
+Merge #634 619 ('Esau') + 258 ('\eow ') = 891 ('Esau\eow ')
+
+Merge #635 111 ('o') + 428 ('ld') = 892 ('old')
+
+Merge #636 103 ('g') + 315 ('h\eow ') = 893 ('gh\eow ')
+
+Merge #637 104 ('h') + 346 ('ear') = 894 ('hear')
+
+Merge #638 113 ('q') + 117 ('u') = 895 ('qu')
+
+Merge #639 352 ('li') + 118 ('v') = 896 ('liv')
+
+Merge #640 685 ('peo') + 884 ('ple') = 897 ('people')
+
+Merge #641 283 ('.\eos') + 291 ('\eow And\eow ') = 898 ('.\eos\eow And\eow ')
+
+Merge #642 48 ('0') + 345 ('\eow Gen\eow 4') = 899 ('0\eow Gen\eow 4')
+
+Merge #643 49 ('1') + 340 ('\eow Gen\eow 3') = 900 ('1\eow Gen\eow 3')
+
+Merge #644 679 ('ep') + 266 ('t\eow ') = 901 ('ept\eow ')
+
+Merge #645 107 ('k') + 901 ('ept\eow ') = 902 ('kept\eow ')
+
+Merge #646 97 ('a') + 104 ('h') = 903 ('ah')
+
+Merge #647 49 ('1') + 345 ('\eow Gen\eow 4') = 904 ('1\eow Gen\eow 4')
+
+Merge #648 102 ('f') + 460 ('ru') = 905 ('fru')
+
+Merge #649 697 ('Lab') + 433 ('an\eow ') = 906 ('Laban\eow ')
+
+Merge #650 77 ('M') + 97 ('a') = 907 ('Ma')
+
+Merge #651 330 ('es') + 265 (',\eow ') = 908 ('es,\eow ')
+
+Merge #652 588 ('saw\eow ') + 365 ('that\eow ') = 909 ('saw\eow that\eow ')
+
+Merge #653 258 ('\eow ') + 73 ('I') = 910 ('\eow I')
+
+Merge #654 98 ('b') + 289 ('ea') = 911 ('bea')
+
+Merge #655 799 ('to') + 447 ('ge') = 912 ('toge')
+
+Merge #656 759 ('fu') + 300 ('ll\eow ') = 913 ('full\eow ')
+
+Merge #657 598 ('hou') + 362 ('se\eow ') = 914 ('house\eow ')
+
+Merge #658 50 ('2') + 345 ('\eow Gen\eow 4') = 915 ('2\eow Gen\eow 4')
+
+Merge #659 105 ('i') + 456 ('si') = 916 ('isi')
+
+Merge #660 357 ('fa') + 604 ('mi') = 917 ('fami')
+
+Merge #661 260 ('th') + 688 ('ree\eow ') = 918 ('three\eow ')
+
+Merge #662 111 ('o') + 329 ('ther') = 919 ('other')
+
+Merge #663 600 ('bless') + 294 ('ing') = 920 ('blessing')
+
+Merge #664 656 ('birth\eow ') + 282 ('to\eow ') = 921 ('birth\eow to\eow ')
+
+Merge #665 50 ('2') + 340 ('\eow Gen\eow 3') = 922 ('2\eow Gen\eow 3')
+
+Merge #666 308 ('his\eow ') + 473 ('father\eow ') = 923 ('his\eow father\eow ')
+
+Merge #667 330 ('es') + 259 ('e\eow ') = 924 ('ese\eow ')
+
+Merge #668 260 ('th') + 384 ('ir') = 925 ('thir')
+
+Merge #669 577 ('ov') + 268 ('er') = 926 ('over')
+
+Merge #670 303 ('on') + 489 ('ly\eow ') = 927 ('only\eow ')
+
+Merge #671 568 ('am') + 742 ('ong\eow ') = 928 ('among\eow ')
+
+Merge #672 116 ('t') + 314 ('en') = 929 ('ten')
+
+Merge #673 74 ('J') + 117 ('u') = 930 ('Ju')
+
+Merge #674 51 ('3') + 340 ('\eow Gen\eow 3') = 931 ('3\eow Gen\eow 3')
+
+Merge #675 650 ('youn') + 103 ('g') = 932 ('young')
+
+Merge #676 352 ('li') + 387 ('ke\eow ') = 933 ('like\eow ')
+
+Merge #677 112 ('p') + 321 ('ro') = 934 ('pro')
+
+Merge #678 392 ('they\eow ') + 411 ('were\eow ') = 935 ('they\eow were\eow ')
+
+Merge #679 460 ('ru') + 108 ('l') = 936 ('rul')
+
+Merge #680 266 ('t\eow ') + 280 ('of\eow ') = 937 ('t\eow of\eow ')
+
+Merge #681 468 ('on\eow the\eow ') + 579 ('earth') = 938 ('on\eow the\eow earth')
+
+Merge #682 284 ('in') + 416 ('to\eow the\eow ') = 939 ('into\eow the\eow ')
+
+Merge #683 280 ('of\eow ') + 83 ('S') = 940 ('of\eow S')
+
+Merge #684 580 ('ear\eow ') + 282 ('to\eow ') = 941 ('ear\eow to\eow ')
+
+Merge #685 51 ('3') + 345 ('\eow Gen\eow 4') = 942 ('3\eow Gen\eow 4')
+
+Merge #686 596 ('aga') + 305 ('in\eow ') = 943 ('again\eow ')
+
+Merge #687 445 ('give\eow ') + 328 ('you\eow ') = 944 ('give\eow you\eow ')
+
+Merge #688 696 ('Re') + 327 ('be') = 945 ('Rebe')
+
+Merge #689 945 ('Rebe') + 107 ('k') = 946 ('Rebek')
+
+Merge #690 370 ('ta') + 305 ('in\eow ') = 947 ('tain\eow ')
+
+Merge #691 575 ('goo') + 261 ('d\eow ') = 948 ('good\eow ')
+
+Merge #692 746 ('ver') + 279 ('y\eow ') = 949 ('very\eow ')
+
+Merge #693 534 ('after\eow ') + 267 ('the\eow ') = 950 ('after\eow the\eow ')
+
+Merge #694 100 ('d') + 114 ('r') = 951 ('dr')
+
+Merge #695 295 ('wi') + 260 ('th') = 952 ('with')
+
+Merge #696 343 ('wh') + 380 ('ere\eow ') = 953 ('where\eow ')
+
+Merge #697 636 ('sel') + 277 ('f\eow ') = 954 ('self\eow ')
+
+Merge #698 367 ('ti') + 301 ('me\eow ') = 955 ('time\eow ')
+
+Merge #699 99 ('c') + 398 ('he') = 956 ('che')
+
+Merge #700 112 ('p') + 97 ('a') = 957 ('pa')
+
+Merge #701 99 ('c') + 360 ('k\eow ') = 958 ('ck\eow ')
+
+Merge #702 311 (',\eow and\eow ') + 267 ('the\eow ') = 959 (',\eow and\eow the\eow ')
+
+Merge #703 478 ('there\eow ') + 331 ('was\eow ') = 960 ('there\eow was\eow ')
+
+Merge #704 115 ('s') + 302 ('se') = 961 ('sse')
+
+Merge #705 109 ('m') + 655 ('one') = 962 ('mone')
+
+Merge #706 930 ('Ju') + 368 ('da') = 963 ('Juda')
+
+Merge #707 52 ('4') + 345 ('\eow Gen\eow 4') = 964 ('4\eow Gen\eow 4')
+
+Merge #708 290 ('you') + 114 ('r') = 965 ('your')
+
+Merge #709 824 ('ag') + 875 ('ree') = 966 ('agree')
+
+Merge #710 660 ('years\eow ') + 787 ('old\eow ') = 967 ('years\eow old\eow ')
+
+Merge #711 311 (',\eow and\eow ') + 299 ('he\eow ') = 968 (',\eow and\eow he\eow ')
+
+Merge #712 739 ('loo') + 535 ('king\eow ') = 969 ('looking\eow ')
+
+Merge #713 575 ('goo') + 100 ('d') = 970 ('good')
+
+Merge #714 48 ('0') + 344 ('\eow Gen\eow 2') = 971 ('0\eow Gen\eow 2')
+
+Merge #715 403 ('ev') + 298 ('er\eow ') = 972 ('ever\eow ')
+
+Merge #716 325 ('for\eow ') + 323 ('a\eow ') = 973 ('for\eow a\eow ')
+
+Merge #717 115 ('s') + 117 ('u') = 974 ('su')
+
+Merge #718 558 ('Egyp') + 266 ('t\eow ') = 975 ('Egypt\eow ')
+
+Merge #719 317 ('an') + 265 (',\eow ') = 976 ('an,\eow ')
+
+Merge #720 50 ('2') + 344 ('\eow Gen\eow 2') = 977 ('2\eow Gen\eow 2')
+
+Merge #721 100 ('d') + 651 ('est') = 978 ('dest')
+
+Merge #722 97 ('a') + 100 ('d') = 979 ('ad')
+
+Merge #723 978 ('dest') + 460 ('ru') = 980 ('destru')
+
+Merge #724 285 ('.\eos
+Ge\eow ') + 53 ('5') = 981 ('.\eos
+Ge\eow 5')
+
+Merge #725 364 ('had\eow ') + 323 ('a\eow ') = 982 ('had\eow a\eow ')
+
+Merge #726 49 ('1') + 344 ('\eow Gen\eow 2') = 983 ('1\eow Gen\eow 2')
+
+Merge #727 310 ('ma') + 774 ('ster') = 984 ('master')
+
+Merge #728 622 ('water') + 264 ('s\eow ') = 985 ('waters\eow ')
+
+Merge #729 260 ('th') + 265 (',\eow ') = 986 ('th,\eow ')
+
+Merge #730 99 ('c') + 303 ('on') = 987 ('con')
+
+Merge #731 844 ('fir') + 493 ('st\eow ') = 988 ('first\eow ')
+
+Merge #732 310 ('ma') + 114 ('r') = 989 ('mar')
+
+Merge #733 337 ('your\eow ') + 792 ('seed\eow ') = 990 ('your\eow seed\eow ')
+
+Merge #734 101 ('e') + 263 ('nd\eow ') = 991 ('end\eow ')
+
+Merge #735 280 ('of\eow ') + 337 ('your\eow ') = 992 ('of\eow your\eow ')
+
+Merge #736 850 ('wou') + 546 ('ld\eow ') = 993 ('would\eow ')
+
+Merge #737 647 ('wo') + 523 ('man\eow ') = 994 ('woman\eow ')
+
+Merge #738 403 ('ev') + 105 ('i') = 995 ('evi')
+
+Merge #739 52 ('4') + 340 ('\eow Gen\eow 3') = 996 ('4\eow Gen\eow 3')
+
+Merge #740 114 ('r') + 259 ('e\eow ') = 997 ('re\eow ')
+
+Merge #741 529 (':
+Ge\eow ') + 49 ('1') = 998 (':
+Ge\eow 1')
+
+Merge #742 421 ('\eow Th') + 924 ('ese\eow ') = 999 ('\eow These\eow ')
+
