@@ -1,4 +1,4 @@
-// Cooper Lawrence SDG
+// Cooper Lawrence
 
 #include <iostream>
 #include <vector>
@@ -83,11 +83,11 @@ struct Trainer {
             query[e].resize(att_head.sequence_length);
             value[e].resize(att_head.sequence_length);
 
-            context_vectors[s].resize(att_head.sequence_length);
+            context_vectors[e].resize(att_head.sequence_length);
         }
 
         for (int s = 0; s < att_head.sequence_length; s++) {
-            key_transpose[s].resize(att_head.embedding_dimensions)
+            key_transpose[s].resize(att_head.embedding_dimensions);
             scores_raw[s].resize(att_head.sequence_length);
             attention_scores[s].resize(att_head.sequence_length);
         }
@@ -117,7 +117,7 @@ struct Trainer {
 
         // Calculate Raw Scores
         // S = Q * K^T / sqrt(d<k>)
-        float denominator = sqrt(embedding_dimensions); // Denominator of function scales scores
+        float denominator = sqrt(att_head.embedding_dimensions); // Denominator of function scales scores
 
         for (int c = 0; c < att_head.sequence_length; c++) {
             for (int r = 0; r < att_head.sequence_length; r++) {
@@ -150,7 +150,7 @@ struct Trainer {
 
             // Divide by exponential sum
             for (int i = 0; i < att_head.sequence_length; i++) {
-                attention_scores[i][r] /= exponential_sum
+                attention_scores[i][r] /= exponential_sum;
             }
         }
 

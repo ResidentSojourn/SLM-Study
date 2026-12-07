@@ -1,4 +1,4 @@
-// Cooper Lawrence SDG
+// Cooper Lawrence
 
 #include <iostream>
 #include <vector>
@@ -87,7 +87,7 @@ struct NeuralNetwork {
         }
         
         // Hidden Layers
-        for (int l = 1; l < hidden_layers + 2; l++) { // For each hidden layer
+        for (int l = 1; l < hidden_layers + 1; l++) { // For each hidden layer
 
             for (int n = 0; n < layer_sizes[l]; n++) { // For each neuron in this layer
                 float weighted_sum = 0;
@@ -131,7 +131,7 @@ struct Trainer {
     vector<vector<vector<float>>> dc_dw; // Partial of cost function with respect to weight - every weight in neuron in hidden and output layers
     vector<vector<float>> dc_da; // Partial of cost function with respect to activation - every neuron in hidden and output layers
 
-    enum CostFunction { MSE, CROSS_ENTROPY } // Mean Square Error, Binary Cross-Entropy
+    enum CostFunction { MSE, CROSS_ENTROPY }; // Mean Square Error, Binary Cross-Entropy
     CostFunction cost_function;
 
     float cost;
@@ -139,7 +139,7 @@ struct Trainer {
     vector<float> inputs;
     vector<float> target_outputs;
 
-    Trainer(NeuralNetwork neural_network, vector<float> in, vector<float> target_out, CostFunction cost_function)
+    Trainer(NeuralNetwork neural_network, vector<float> in, vector<float> target_out, CostFunction cost_function = MSE)
             : nn(neural_network), inputs(in), target_outputs(target_out), cost_function(cost_function) {
         weighted_sums.resize(nn.hidden_layers + 2);
         activated.resize(nn.hidden_layers + 2);
@@ -169,7 +169,7 @@ struct Trainer {
         }
 
         // Hidden Layers
-        for (int l = 1; l < nn.hidden_layers + 2; l++) { // For each hidden layer
+        for (int l = 1; l < nn.hidden_layers + 1; l++) { // For each hidden layer
 
             for (int n = 0; n < nn.layer_sizes[l]; n++) { // For each neuron in this layer
                 weighted_sums[l][n] = 0;
@@ -236,7 +236,7 @@ struct Trainer {
 
         // Output Layer
         for (int n = 0; n < nn.layer_sizes[nn.hidden_layers + 1]; n++) {
-            dc_da[nn.hidden_layers + 1][n] = 2 * (target_outputs[n] - outputs[nn.hidden_layers + 1][n]);
+            dc_da[nn.hidden_layers + 1][n] = 2 * (outputs[nn.hidden_layers + 1][n] - target_outputs[n]);
             
             // Get the partial derivative of cost with respect to each weight
             for (int w = 0; w < nn.layer_sizes[nn.hidden_layers]; w++) { // For each neuron in last layer
@@ -248,7 +248,7 @@ struct Trainer {
         }
 
         // Hidden Layers
-        for (int l = nn.hidden_layers; l > 1; l--) { // For each hidden layer
+        for (int l = nn.hidden_layers; l > 0; l--) { // For each hidden layer
             for (int n = 0; n < nn.layer_sizes[l]; n++) {
                 dc_da[l][n] = 0;
 
@@ -265,35 +265,14 @@ struct Trainer {
                     dc_dw[l][n][w]
                         = dc_da[l][n] // dc/da
                         * activated[l][n] * (1 - activated[l][n]) // da/dz
-                        * activated[l][w]; // dz/dw
+                        * outputs[l - 1][w];; // dz/dw
                 }
-            }
-        }
-
-        // Input Layer
-        for (int n = 0; n < nn.layer_sizes[0]; n++) {
-            dc_da[1][n] = 0;
-
-            // Sum the effects of this neuron on next layer
-            for (int o = 0; o < nn.layer_sizes[2]; o++) {
-                dc_da[1][n]
-                        += dc_da[2][o] // dc/da<next>
-                        * (activated[2][o] * (1 - activated[2][o])) // da<next>/dz<next>
-                        * nn.weights[2][o][n]; // dz<next>/dw<current>
-            }
-
-            // Get the partial derivative of cost with respect to each weight (of a raw input)
-            for (int w = 0; w < nn.layer_sizes[0]; w++) { // For each neuron in last layer
-                dc_dw[1][n][w]
-                        = dc_da[1][n] // dc/da
-                        * activated[1][n] * (1 - activated[1][n]) // da/dz
-                        * inputs[w]; // dz/dw
             }
         }
 
     }
 
-    static void adjustWeights(NeuralNetwork nn, vector<vector<vector<float>>> changes, float learning_rate) {
+    static void adjustWeights(NeuralNetwork& nn, vector<vector<vector<float>>> changes, float learning_rate) {
         if (testing) cout << "\t\t\tAdjusting Weights\n";
 
         for (int l = 1; l < nn.hidden_layers + 2; l++) { // For each hidden layer and the output layer
@@ -305,7 +284,7 @@ struct Trainer {
                 for (int w = 0; w < nn.layer_sizes[l - 1]; w++) { // For each input coming into neuron
                     if (testing) cout << "\t\t\t\t\t\tWeight " + to_string(w) + " from " + to_string(nn.weights[l][n][w]) + " to ";
                     
-                    nn.weights[l][n][w] += changes[l][n][w] * learning_rate;
+                    nn.weights[l][n][w] -= changes[l][n][w] * learning_rate;
 
                     if (testing) cout << to_string(nn.weights[l][n][w]) + "\n";
                 }
@@ -314,7 +293,7 @@ struct Trainer {
     }
 
     // Batch trains the given neural network by stepping through each input/output set and averaging weight changes over all of them
-    static float train(NeuralNetwork nn,
+    static float train(NeuralNetwork& nn,
             vector<vector<float>> inputs, vector<vector<float>> outputs,
             float learning_rate = 0.1, int sessions = 3) {
         vector<vector<vector<float>>> dc_dw_sum;
@@ -375,7 +354,7 @@ struct Trainer {
     }
 
     // For each epoch, trains the given neural network with randomized input/output sets
-    static float trainEpochs(NeuralNetwork nn,
+    static float trainEpochs(NeuralNetwork& nn,
             vector<vector<float>> inputs, vector<vector<float>> outputs, int training_set_count,
             int epochs = 10, float learning_rate = 0.1, int sessions = 10) {
         const int INPUT_LAYER_SIZE = nn.layer_sizes[0];
@@ -433,8 +412,8 @@ int main(int argc, char *argv[]) {
     const int HIDDEN_LAYERS = 3; // Don't forget to change me!
     const vector<int> LAYER_SIZES = {3, 10, 10, 10, 1};
     
-    const int EPOCHS = 10000;
-    const float LEARNING_RATE = 0.001;
+    const int EPOCHS = 1000;
+    const float LEARNING_RATE = 0.01;
     const int SESSION_SIZE = 100;
 
     const int TRAINING_DATA_SIZE = 8;
