@@ -23,509 +23,174 @@ float randomFloat(float min, float max) {
     return dist(gen);
 }
 
-struct NeuralNetwork {
-    // Parameters
-    int hidden_layers = 1; // Must be at least 1
-    vector<int> layer_sizes; // Amount of neurons in each layer (including input and output)
+struct AttentionHead {
 
-    float weight_rnd = 0.5f; // The weights will be set to random number +/- this value
+    // Parameters
+    int embedding_dimensions = 256; // The length of each vector that embeds a token
+    int head_count = 1; // The amount of heads in the multi-head attention block
+    int sequence_length = 10;
 
     // Internal Variables
-    vector<vector<vector<float>>> weights; // Layer, Neuron, Input. Layer 0 is never used, since it is the input layer
-    vector<vector<float>> biases; // Layer, Neuron. Layer 0 is never used, since it is the input layer
+    int head_size; // The size of the head, d<head> = embedding_dimensions / head_count
 
-    NeuralNetwork(int hl, vector<int> sizes)
-            : hidden_layers(hl), layer_sizes(sizes) {
-        
-        // Set input values
-        hidden_layers = hl;
-        layer_sizes = sizes;
-        
-        weights.resize(hidden_layers + 2);
-        biases.resize(hidden_layers + 2);
-        for (int l = 1; l < hidden_layers + 2; l++) { // For each layer
-            weights[l].resize(layer_sizes[l]);
-            biases[l].resize(layer_sizes[l]);
+    vector<vector<float>> key_weights, query_weights, value_weights; // Matrices of size (embedding_dimensions x embedding_dimensions)
 
-            for (int n = 0; n < layer_sizes[l]; n++) { // For each neuron
-                weights[l][n].resize(layer_sizes[l - 1]);
-            }
-        }
+    const float INIT_WEIGHT = 0.5f; // The weights will be set to random number +/- this value
 
-        // Set randomized weights
-        if (testing) cout << "Initializing Weights and Biases\n";
-        for (int l = 1; l < hidden_layers + 2; l++) { // For each layer
-            if (testing) cout << "\tLayer " + to_string(l) + "\n";
+    AttentionHead() {
+        // Set head size
+        head_size = embedding_dimensions / head_count;
 
-            for (int n = 0; n < layer_sizes[l]; n++) { // For each neuron
-                if (testing) cout << "\t\tNeuron " + to_string(n) + "\n";
-                biases[l][n] = randomFloat(-weight_rnd, weight_rnd);
+        // Resize Weights
+        query_weights.resize(embedding_dimensions);
+        key_weights.resize(embedding_dimensions);
+        value_weights.resize(embedding_dimensions);
 
-                for (int w = 0; w < layer_sizes[l - 1]; w++) { // For each neuron in previous layer
-                    weights[l][n][w] = randomFloat(-weight_rnd, weight_rnd);
-                    
-                    if (testing) cout << "\t\t\tWeight " + to_string(w) + " = " + to_string(weights[l][n][w]) + "\n";
-                }
-
-                if (testing) cout << "\t\t\tBias = " + to_string(biases[l][n]) + "\n";
-            }
+        for (int c = 0; c < embedding_dimensions; c++) {
+            query_weights[c].resize(embedding_dimensions);
+            key_weights[c].resize(embedding_dimensions);
+            value_weights[c].resize(embedding_dimensions);
         }
     }
 
-    vector<float> forward_pass(vector<float> inputs) const {
-        vector<vector<float>> outputs; // Layer, Neuron - used for iteration across all layers (even ones without activations)
-
-        outputs.resize(hidden_layers + 2);
-        
-        for (int l = 0; l < hidden_layers + 2; l++) { // For each layer
-            outputs[l].resize(layer_sizes[l]);
-        }
-
-        // Input Layer
-        for (int n = 0; n < layer_sizes[0]; n++) { // For each input
-            outputs[0][n] = inputs[n];
-        }
-        
-        // Hidden Layers
-        for (int l = 1; l < hidden_layers + 1; l++) { // For each hidden layer
-
-            for (int n = 0; n < layer_sizes[l]; n++) { // For each neuron in this layer
-                float weighted_sum = biases[l][n];
-
-                // Multiply the inputs by the weights and sum them
-                for (int i = 0; i < layer_sizes[l - 1]; i++) { // For each of the inputs (last layer's outputs)
-                    weighted_sum += outputs[l - 1][i] * weights[l][n][i];
-                }
-                
-                // Activate weighted sum using sigmoid
-                outputs[l][n] = 1.0 / (1 + exp(-weighted_sum));
-            }
-        }
-        
-        // Output Layer
-        for (int n = 0; n < layer_sizes[hidden_layers + 1]; n++) { // For each neuron in output layer
-            float weighted_sum = biases[hidden_layers + 1][n];
-
-            // Multiply the inputs by the weights and sum them
-            for (int i = 0; i < layer_sizes[hidden_layers]; i++) { // For each of the inputs (last layer's outputs)
-                weighted_sum += outputs[hidden_layers][i] * weights[hidden_layers + 1][n][i];
-            }
-
-            // Activate weighted sum using sigmoid
-            outputs[hidden_layers + 1][n] = 1.0 / (1 + exp(-weighted_sum));
-        }
-        
-        return outputs[hidden_layers + 1];
-    }
-    
 };
 
 struct Trainer {
-    NeuralNetwork nn;
+    AttentionHead att_head;
 
-    vector<vector<float>> weighted_sums; // Layer, Neuron - every neuron in hidden and output layers
-    vector<vector<float>> activated; // Layer, Neuron - every neuron in hidden layers
-        
-    vector<vector<float>> outputs; // Layer, Neuron - used for iteration across all layers (even ones without activations)
+    vector<vector<float>> key, query, value; // Matrices of size (sequence_length x embedding_dimensions)
+    vector<vector<float>> key_transpose; // Matrix of size (embedding_dimensions x sequence_length)
+    vector<vector<float>> scores_raw; // Matrix of size (sequence_length x sequence_length)
+    vector<vector<float>> attention_scores; // Matrix of size (sequence_length x sequence_length)
+    vector<vector<float>> context_vectors; // Matrix of size (sequence_length x embedding_dimensions)
 
-    vector<vector<vector<float>>> dc_dw; // Partial of cost function with respect to weight - every weight in neuron in hidden and output layers
-    vector<vector<float>> dc_da; // Partial of cost function with respect to activation - every neuron in hidden and output layers
+    vector<vector<float>> x; // x is the input matrix of size (sequence length x embedding_dimensions)
 
-    vector<vector<float>> dc_db; // Partial of cost function with respect to bias - every neuron in hidden and output layers
+    Trainer(AttentionHead& attention_head, vector<vector<float>> input) : att_head(attention_head), x(input) {
+        // Resize matrices
+        key.resize(att_head.embedding_dimensions);
+        query.resize(att_head.embedding_dimensions);
+        value.resize(att_head.embedding_dimensions);
 
-    enum CostFunction { MSE, CROSS_ENTROPY }; // Mean Square Error, Binary Cross-Entropy
-    CostFunction cost_function;
+        key_transpose.resize(att_head.sequence_length);
+        scores_raw.resize(att_head.sequence_length);
+        attention_scores.resize(att_head.sequence_length);
 
-    float cost;
+        context_vectors.resize(att_head.embedding_dimensions);
 
-    vector<float> inputs;
-    vector<float> target_outputs;
+        for (int e = 0; e < att_head.embedding_dimensions; e++) {
+            key[e].resize(att_head.sequence_length);
+            query[e].resize(att_head.sequence_length);
+            value[e].resize(att_head.sequence_length);
 
-    Trainer(NeuralNetwork neural_network, vector<float> in, vector<float> target_out, CostFunction cost_function = MSE) // MSE as default
-            : nn(neural_network), inputs(in), target_outputs(target_out), cost_function(cost_function) {
-        weighted_sums.resize(nn.hidden_layers + 2);
-        activated.resize(nn.hidden_layers + 2);
-        outputs.resize(nn.hidden_layers + 2);
-        dc_dw.resize(nn.hidden_layers + 2);
-        dc_da.resize(nn.hidden_layers + 2);
-        dc_db.resize(nn.hidden_layers + 2);
+            context_vectors[e].resize(att_head.sequence_length);
+        }
 
-        outputs[0].resize(nn.layer_sizes[0]); // Outputs is the only one requiring input layer
-
-        for (int l = 1; l < nn.hidden_layers + 2; l++) { // For each layer
-            weighted_sums[l].resize(nn.layer_sizes[l]);
-            activated[l].resize(nn.layer_sizes[l]);
-            outputs[l].resize(nn.layer_sizes[l]);
-            dc_dw[l].resize(nn.layer_sizes[l]);
-            dc_da[l].resize(nn.layer_sizes[l]);
-            dc_db[l].resize(nn.layer_sizes[l]);
-
-            for (int n = 0; n < nn.layer_sizes[l]; n++) { // For each neuron
-                dc_dw[l][n].resize(nn.layer_sizes[l - 1]);
-            }
+        for (int s = 0; s < att_head.sequence_length; s++) {
+            key_transpose[s].resize(att_head.embedding_dimensions);
+            scores_raw[s].resize(att_head.sequence_length);
+            attention_scores[s].resize(att_head.sequence_length);
         }
     }
 
     void forwardPass() {
-        // Input Layer
-        for (int n = 0; n < nn.layer_sizes[0]; n++) { // For each input
-            outputs[0][n] = inputs[n];
-        }
+        // Calculate Key, Query, and Value
+        // K = X * W<K>, Q = X * W<Q>, V = X * W<V> 
+        for (int c = 0; c < att_head.embedding_dimensions; c++) {
+            for (int r = 0; r < att_head.sequence_length; r++) {
+                float key_sum = 0, query_sum = 0, value_sum = 0;
 
-        // Hidden Layers
-        for (int l = 1; l < nn.hidden_layers + 1; l++) { // For each hidden layer
-
-            for (int n = 0; n < nn.layer_sizes[l]; n++) { // For each neuron in this layer
-                weighted_sums[l][n] = nn.biases[l][n];
-
-                // Multiply the inputs by the weights and sum them
-                for (int i = 0; i < nn.layer_sizes[l - 1]; i++) { // For each of the inputs (last layer's outputs)
-                    weighted_sums[l][n] += outputs[l - 1][i] * nn.weights[l][n][i];
+                // Matrix multiply to get input matrix (x) times weight matrix
+                for (int i = 0; i < att_head.embedding_dimensions; i++) {
+                    key_sum += x[c][i] * att_head.key_weights[i][r];
+                    query_sum += x[c][i] * att_head.query_weights[i][r];
+                    value_sum += x[c][i] * att_head.value_weights[i][r];
                 }
-                
-                // Activate weighted sum using sigmoid
-                activated[l][n] = 1.0 / (1 + exp(-weighted_sums[l][n]));
-                outputs[l][n] = activated[l][n];
+
+                key[c][r] = key_sum;
+                query[c][r] = query_sum;
+                value[c][r] = value_sum;
+
+                key_transpose[r][c] = key_sum;
             }
         }
 
-        // Output Layer
-        for (int n = 0; n < nn.layer_sizes[nn.hidden_layers + 1]; n++) { // For each neuron in output layer
-            weighted_sums[nn.hidden_layers + 1][n] = nn.biases[nn.hidden_layers + 1][n];
+        // Calculate Raw Scores
+        // S = Q * K^T / sqrt(d<k>)
+        float denominator = sqrt(att_head.embedding_dimensions); // Denominator of function scales scores
 
-            // Multiply the inputs by the weights and sum them
-            for (int i = 0; i < nn.layer_sizes[nn.hidden_layers]; i++) { // For each of the inputs (last layer's outputs)
-                weighted_sums[nn.hidden_layers + 1][n] += outputs[nn.hidden_layers][i] * nn.weights[nn.hidden_layers + 1][n][i];
+        for (int c = 0; c < att_head.sequence_length; c++) {
+            for (int r = 0; r < att_head.sequence_length; r++) {
+                float scores_raw_sum = 0;
+
+                // Matrix multiply to get query matrix * key matrix transposed
+                for (int i = 0; i < att_head.embedding_dimensions; i++) {
+                    scores_raw_sum += query[c][i] * key_transpose[i][r];
+                }
+
+                scores_raw[c][r] = scores_raw_sum / denominator;
+            }
+        }
+        
+        // Mask Attention Scores
+        // Everything past the diagonal becomes 0 or -infinity
+
+        // Calculate (Normalized) Attention Scores
+        // A = softmax(S)
+        for (int r = 0; r < att_head.sequence_length; r++) {
+            // softmax(x<i>) = e^(x<i>) / sum<j> [ e^(x<j>) ]
+
+            // Set exponential (numerator) and get exponential sum (denominator)
+            float exponential_sum = 0;
+            for (int i = 0; i < att_head.sequence_length; i++) {
+                float exponential = exp(scores_raw[i][r]);
+                attention_scores[i][r] = exponential;
+                exponential_sum += exponential;
             }
 
-            // Activate weighted sum using sigmoid
-            activated[nn.hidden_layers + 1][n] = 1.0 / (1 + exp(-weighted_sums[nn.hidden_layers + 1][n]));
-            outputs[nn.hidden_layers + 1][n] = activated[nn.hidden_layers + 1][n];
+            // Divide by exponential sum
+            for (int i = 0; i < att_head.sequence_length; i++) {
+                attention_scores[i][r] /= exponential_sum;
+            }
+        }
+
+        // Calculate Context Vector
+        // C = A * V
+        for (int c = 0; c < att_head.embedding_dimensions; c++) {
+            for (int r = 0; r < att_head.sequence_length; r++) {
+                float context_vector_sum = 0;
+
+                // Matrix multiply to get attention score matrix * value matrix
+                for (int i = 0; i < att_head.sequence_length; i++) {
+                    context_vector_sum += attention_scores[c][i] * value[i][r];
+                }
+
+                context_vectors[c][r] = context_vector_sum;
+            }
         }
     }
 
     void calculateCost() {
-        cost = 0;
 
-        if (cost_function == MSE) {
-            for (int o = 0; o < nn.layer_sizes[nn.hidden_layers + 1]; o++) { // For each output
-                // Add to cost the square of the difference between target and actual
-                float difference = target_outputs[o] - outputs[nn.hidden_layers + 1][o];
-                cost += difference * difference;
-            }
-            
-            cost /= nn.layer_sizes[nn.hidden_layers + 1]; // Divide by total outputs to get average
-        } else if (cost_function == CROSS_ENTROPY) {
-            for (int o = 0; o < nn.layer_sizes[nn.hidden_layers + 1]; o++) { // For each output
-                cost += target_outputs[o] * log(outputs[nn.hidden_layers + 1][o])
-                        + (1 - target_outputs[o]) * log((1 - outputs[nn.hidden_layers + 1][o]));
-            }
-
-            cost /= -nn.layer_sizes[nn.hidden_layers + 1]; // Divide by total outputs to get average
-        }
-        
     }
 
     void backwardPass() {
-        // dc/dw = dc/da * da/dz * dz/dw
-        //
-        //  da/dz = a<L> * (1 - a<L>)
-        //  dz/dw = a<L-1>
-        //
-        //  For output layer, dc/da = 2 * (actual - target)
-        //  For hidden layer, dc/da = sum of next layers' (dc/da *  da/dz * dz/da<this layer>)
-        //      dc/da = already computed in next layer
-        //      da/dz = a<L> * (1 - a<L>)
-        //      dz/da<L-1> = w <weight connecting activation / output of this to next layer>
-        //
-        // dc/db = dc/da * da/dz * dz/dw
-        //  
-        //  dc/da = 2 * (actual - target)
-        //  dz/db = 1
+        // Calculate value weight changes
+        // dc/dW<V> = dc/dV * dV/dW<V>
+        // dc/dV = A^T * upstream gradient
+        // dV/dW<V> = W
 
-        // Output Layer
-        for (int n = 0; n < nn.layer_sizes[nn.hidden_layers + 1]; n++) {
-            if (cost_function == MSE)
-                dc_da[nn.hidden_layers + 1][n] = 2 * (outputs[nn.hidden_layers + 1][n] - target_outputs[n]);
-            else // Binary Cross Entropy
-                dc_da[nn.hidden_layers + 1][n] = outputs[nn.hidden_layers + 1][n] - target_outputs[n];
-
-            // Get the partial derivative of cost with respect to each weight
-            for (int w = 0; w < nn.layer_sizes[nn.hidden_layers]; w++) { // For each neuron in last layer
-                dc_dw[nn.hidden_layers + 1][n][w]
-                        = dc_da[nn.hidden_layers + 1][n] // dc/da
-                        * activated[nn.hidden_layers + 1][n] * (1 - activated[nn.hidden_layers + 1][n]) // da/dz
-                        * activated[nn.hidden_layers][w]; // dz/dw
-            }
-
-            // Calculate the bias gradient
-            dc_db[nn.hidden_layers + 1][n] =
-                dc_da[nn.hidden_layers + 1][n] // dc/dz
-                * activated[nn.hidden_layers + 1][n] * (1 - activated[nn.hidden_layers + 1][n]); // dz/da
-                // da/db = 1
-        }
-
-        // Hidden Layers
-        for (int l = nn.hidden_layers; l > 0; l--) { // For each hidden layer
-            for (int n = 0; n < nn.layer_sizes[l]; n++) {
-                dc_da[l][n] = 0;
-
-                // Sum the effects of this neuron on next layer
-                for (int o = 0; o < nn.layer_sizes[l + 1]; o++) {
-                    dc_da[l][n]
-                            += dc_da[l + 1][o] // dc/da<next>
-                            * (activated[l + 1][o] * (1 - activated[l + 1][o])) // da<next>/dz<next>
-                            * nn.weights[l + 1][o][n]; // dz<next>/dw<current>
-                }
-
-                // Get the partial derivative of cost with respect to each weight
-                for (int w = 0; w < nn.layer_sizes[l - 1]; w++) { // For each neuron in last layer
-                    dc_dw[l][n][w]
-                        = dc_da[l][n] // dc/da
-                        * activated[l][n] * (1 - activated[l][n]) // da/dz
-                        * outputs[l - 1][w];; // dz/dw
-                }
-
-                dc_db[l][n] =
-                    dc_da[l][n] // dc/da
-                    * activated[l][n] * (1 - activated[l][n]); // da/dz
-                    // dz/db = 1
-            }
-        }
-
-    }
-
-    static void adjust(NeuralNetwork& nn, vector<vector<vector<float>>> weight_changes, vector<vector<float>> bias_changes, float learning_rate) {
-        if (testing) cout << "\t\t\tAdjusting Weights\n";
-
-        for (int l = 1; l < nn.hidden_layers + 2; l++) { // For each hidden layer and the output layer
-            if (testing) cout << "\t\t\t\tLayer " + to_string(l) + "\n";
-
-            for (int n = 0; n < nn.layer_sizes[l]; n++) { // For each neuron in layer
-                if (testing) cout << "\t\t\t\t\tNeuron " + to_string(n) + "\n";
-
-                for (int w = 0; w < nn.layer_sizes[l - 1]; w++) { // For each input coming into neuron
-                    if (testing) cout << "\t\t\t\t\t\tWeight " + to_string(w) + " from " + to_string(nn.weights[l][n][w]) + " to ";
-                    
-                    nn.weights[l][n][w] -= weight_changes[l][n][w] * learning_rate;
-
-                    if (testing) cout << to_string(nn.weights[l][n][w]) + "\n";
-                }
-
-                if (testing) cout << "\t\t\t\t\t\tBias from " + to_string(nn.biases[l][n]) + " to ";
-
-                nn.biases[l][n] -= bias_changes[l][n] * learning_rate;
-
-                if (testing) cout << to_string(nn.biases[l][n]) + "\n";
-            }
-        }
-    }
-
-    // Batch trains the given neural network by stepping through each input/output set and averaging weight changes over all of them
-    static float train(NeuralNetwork& nn,
-            vector<vector<float>> inputs, vector<vector<float>> outputs,
-            float learning_rate = 0.1, int sessions = 3) {
-        vector<vector<vector<float>>> dc_dw_sum;
-        vector<vector<float>> dc_db_sum;
-
-        // Set up size for each session
-        dc_dw_sum.resize(nn.hidden_layers + 2);
-        dc_db_sum.resize(nn.hidden_layers + 2);
-
-        for (int l = 1; l < nn.hidden_layers + 2; l++) { // For each layer
-            dc_dw_sum[l].resize(nn.layer_sizes[l]);
-            dc_db_sum[l].resize(nn.layer_sizes[l]);
-
-            for (int n = 0; n < nn.layer_sizes[l]; n++) { // For each neuron
-                dc_dw_sum[l][n].resize(nn.layer_sizes[l - 1]);
-            }
-        }
-
-        // Sum up weight changes from training sessions
-        float cost_sum = 0;
-
-        for (int s = 0; s < sessions; s++) {
-           Trainer pass(nn, inputs[s], outputs[s]);
-
-            pass.forwardPass();
-            pass.calculateCost();
-            pass.backwardPass();
-
-            for (int l = 1; l < nn.hidden_layers + 2; l++) { // For each layer after input layer
-                if (testing) cout << "\t\t\t\tLayer " + to_string(l) + "\n";
-
-                for (int n = 0; n < nn.layer_sizes[l]; n++) { // For each neuron
-                    if (testing) cout << "\t\t\t\t\tNeuron " + to_string(n) + "\n";
-
-                    // Sum weight changes
-                    for (int w = 0; w < nn.layer_sizes[l - 1]; w++) {
-                        if (testing) cout << "\t\t\t\t\t\tWeight " + to_string(w) + " change increased by " + to_string(pass.dc_dw[l][n][w]) + "\n";
-
-                        dc_dw_sum[l][n][w] += pass.dc_dw[l][n][w];
-                    }
-
-                    // Sum bias changes
-                    if (testing) cout << "\t\t\t\t\t\tBias change increased by " + to_string(pass.dc_db[l][n]) + "\n";
-
-                    dc_db_sum[l][n] += pass.dc_db[l][n];
-                }
-            }
-
-            cost_sum += pass.cost;
-
-            if (testing) cout << "\t\tSession " + to_string(s + 1) + " yielded cost " + to_string(pass.cost) + "\n";
-        }
-
-        // Take average of changes
-        for (int l = 1; l < nn.hidden_layers + 2; l++) { // For each layer
-            for (int n = 0; n < nn.layer_sizes[l]; n++) { // For each neuron
-                for (int w = 0; w < nn.layer_sizes[l - 1]; w++) {
-                    dc_dw_sum[l][n][w] /= sessions;
-                }
-
-                 dc_db_sum[l][n] /= sessions;
-            }
-        }
-
-        // Adjust weights and return
-        adjust(nn, dc_dw_sum, dc_db_sum, learning_rate);
-
-        return cost_sum / sessions;
-    }
-
-    // For each epoch, trains the given neural network with randomized input/output sets
-    static float trainEpochs(NeuralNetwork& nn,
-            vector<vector<float>> inputs, vector<vector<float>> outputs, int training_set_count,
-            int epochs = 10, float learning_rate = 0.1, int sessions = 10) {
-        const int INPUT_LAYER_SIZE = nn.layer_sizes[0];
-        const int OUTPUT_LAYER_SIZE = nn.layer_sizes[nn.hidden_layers + 1];
-
-        float cost_sum = 0;
-        for (int e = 0; e < epochs; e++) {
-            if (testing) cout << "\tEpoch " + to_string((e + 1)) + "\n";
-
-            vector<vector<float>> epoch_inputs;
-            vector<vector<float>> epoch_outputs;
-
-            epoch_inputs.resize(sessions);
-            epoch_outputs.resize(sessions);
-
-            for (int s = 0; s < sessions; s++) {
-                int dataset = randomInt(training_set_count);
-
-                if (testing) cout << "\t\tSession " + to_string(s + 1) + " dataset chosen: " + to_string(dataset) + "\n";
-
-                epoch_inputs[s].resize(INPUT_LAYER_SIZE);
-                epoch_outputs[s].resize(OUTPUT_LAYER_SIZE);
-
-                if (testing) cout << "\t\t\tInputs: ";
-                for (int i = 0; i < INPUT_LAYER_SIZE; i++) {
-                    if (testing) cout << to_string(inputs[dataset][i]) + " ";
-
-                    epoch_inputs[s][i] = inputs[dataset][i];
-                }
-                if (testing) cout << "\n";
-
-                if (testing) cout << "\t\t\tOutputs: ";
-                for (int i = 0; i < OUTPUT_LAYER_SIZE; i++) {
-                    if (testing) cout << to_string(outputs[dataset][i]) + " ";
-
-                    epoch_outputs[s][i] = outputs[dataset][i];
-                }
-                if (testing) cout << "\n";
-            }
-            
-            float cost = train(nn, epoch_inputs, epoch_outputs, learning_rate, sessions);
-            cost_sum += cost;
-
-            if (testing) cout << "\tEpoch " + to_string(e + 1) + " yielded cost " + to_string(cost) + "\n";
-        }
-
-        return cost_sum /= epochs;
+        // Calculate key and query weight changes
+        // dc/dW<Q> = dc/dA * dA/dS * dS/dQ * dQ/dW<Q>
+        // dc/dW<K> = dc/dA * dA/dS * dS/dK * dQ/dW<K>
+        // dc/dA = V^T * upstream gradient
     }
 
 };
 
 int main(int argc, char *argv[]) {
-    // --- CONSTANTS ---
 
-    const int HIDDEN_LAYERS = 1; // Don't forget to change me!
-    const vector<int> LAYER_SIZES = {3, 3, 1};
-    
-    const int EPOCHS = 1000;
-    const float LEARNING_RATE = 0.5;
-    const int SESSION_SIZE = 3;
-
-    const int TRAINING_DATA_SIZE = 8;
-    const vector<vector<float>> TRAINING_INPUTS = {
-        {0, 0, 0},
-        {0, 0, 1},
-        {0, 1, 0},
-        {0, 1, 1},
-        {1, 0, 0},
-        {1, 0, 1},
-        {1, 1, 0},
-        {1, 1, 1}
-    };
-    const vector<vector<float>> TRAINING_OUTPUTS = {
-        {0},
-        {1},
-        {1},
-        {1},
-        {0},
-        {1},
-        {1},
-        {0}
-    };
-
-    // --- PARSE INPUT ---
-
-    if (argc < 4 || argc > 4) {
-        cout << "Parameters must be: <input bit 1> <input bit 2> <input bit 3>\n";
-        return 1;
-    }
-
-    vector<float> input_bits = {-1, -1, -1};
-    try {
-        input_bits[0] = stof(argv[1]);
-        input_bits[1] = stof(argv[2]);
-        input_bits[2] = stof(argv[3]);
-    } catch (const invalid_argument& e) {
-        cout << "Parameters must be bits (0 or 1)\n";
-        return 1;
-    }
-
-    for (int b = 0; b < 3; b++) {
-        if (input_bits[b] != 0 && input_bits[b] != 1) {
-            cout << "Parameters must be bits (0 or 1)\n";
-            return 1;
-        }
-    }
-
-    // --- SETUP AND TRAIN NEURAL NETWORK ---
-
-    cout << "Building Neural Network\n";
-
-    NeuralNetwork nn{HIDDEN_LAYERS, LAYER_SIZES};
-
-    cout << "Training Neural Network\n";
-
-    float cost = Trainer::trainEpochs(nn, TRAINING_INPUTS, TRAINING_OUTPUTS, TRAINING_DATA_SIZE, EPOCHS, LEARNING_RATE, SESSION_SIZE);
-    
-    cout << "Average cost is " + to_string(cost) + "\n";
-
-    // --- CALCULATE USER INPUT ---
-    
-    vector<float> results = nn.forward_pass(input_bits);
-    
-    int rounded_result = round(results[0]);
-    float certainty = 0;
-    if (rounded_result == 0)
-        certainty = 1 - results[0];
-    else
-        certainty = results[0];
-    
-    cout << "Neural Network is " + to_string((certainty * 100)) + "\% sure the answer is " + to_string(rounded_result) + "\n";
+    // Create input matrix of shape (sequence length x model dimension)
 
     return 0;
 }
