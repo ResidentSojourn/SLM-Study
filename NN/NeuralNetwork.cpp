@@ -31,7 +31,8 @@ struct NeuralNetwork {
     float weight_rnd = 0.5f; // The weights will be set to random number +/- this value
 
     // Internal Variables
-    vector<vector<vector<float>>> weights; // Layer, Neuron, Input
+    vector<vector<vector<float>>> weights; // Layer, Neuron, Input. Layer 0 is never used, since it is the input layer
+    vector<vector<float>> biases; // Layer, Neuron. Layer 0 is never used, since it is the input layer
 
     NeuralNetwork(int hl, vector<int> sizes)
             : hidden_layers(hl), layer_sizes(sizes) {
@@ -41,8 +42,10 @@ struct NeuralNetwork {
         layer_sizes = sizes;
         
         weights.resize(hidden_layers + 2);
+        biases.resize(hidden_layers + 2);
         for (int l = 1; l < hidden_layers + 2; l++) { // For each layer
             weights[l].resize(layer_sizes[l]);
+            biases[l].resize(layer_sizes[l]);
 
             for (int n = 0; n < layer_sizes[l]; n++) { // For each neuron
                 weights[l][n].resize(layer_sizes[l - 1]);
@@ -50,23 +53,18 @@ struct NeuralNetwork {
         }
 
         // Set randomized weights
-        if (testing) cout << "Initializing Weights\n";
+        if (testing) cout << "Initializing Weights and Biases\n";
         for (int l = 1; l < hidden_layers + 2; l++) { // For each layer
             if (testing) cout << "\tLayer " + to_string(l) + "\n";
 
             for (int n = 0; n < layer_sizes[l]; n++) { // For each neuron
                 if (testing) cout << "\t\tNeuron " + to_string(n) + "\n";
+                biases[l][n] = randomFloat(-weight_rnd, weight_rnd);
 
-                if (l == 0) { // If input layer
-                    weights[l][n][0] = randomFloat(-weight_rnd, weight_rnd); // Only one weight (per input)
+                for (int w = 0; w < layer_sizes[l - 1]; w++) { // For each neuron in previous layer
+                    weights[l][n][w] = randomFloat(-weight_rnd, weight_rnd);
                     
-                    if (testing) cout << "\t\t\tWeight 0 = " + to_string(weights[l][n][0]) + "\n";
-                } else { // If in any other layer
-                    for (int w = 0; w < layer_sizes[l - 1]; w++) { // For each neuron in previous layer
-                        weights[l][n][w] = randomFloat(-weight_rnd, weight_rnd);
-                        
-                        if (testing) cout << "\t\t\tWeight " + to_string(w) + " = " + to_string(weights[l][n][w]) + "\n";
-                    }
+                    if (testing) cout << "\t\t\tWeight " + to_string(w) + " = " + to_string(weights[l][n][w]) + "\n";
                 }
             }
         }
@@ -90,7 +88,7 @@ struct NeuralNetwork {
         for (int l = 1; l < hidden_layers + 1; l++) { // For each hidden layer
 
             for (int n = 0; n < layer_sizes[l]; n++) { // For each neuron in this layer
-                float weighted_sum = 0;
+                float weighted_sum = biases[l][n];
 
                 // Multiply the inputs by the weights and sum them
                 for (int i = 0; i < layer_sizes[l - 1]; i++) { // For each of the inputs (last layer's outputs)
@@ -104,7 +102,7 @@ struct NeuralNetwork {
         
         // Output Layer
         for (int n = 0; n < layer_sizes[hidden_layers + 1]; n++) { // For each neuron in output layer
-            float weighted_sum = 0;
+            float weighted_sum = biases[hidden_layers + 1][n];
 
             // Multiply the inputs by the weights and sum them
             for (int i = 0; i < layer_sizes[hidden_layers]; i++) { // For each of the inputs (last layer's outputs)
@@ -131,6 +129,8 @@ struct Trainer {
     vector<vector<vector<float>>> dc_dw; // Partial of cost function with respect to weight - every weight in neuron in hidden and output layers
     vector<vector<float>> dc_da; // Partial of cost function with respect to activation - every neuron in hidden and output layers
 
+    vector<vector<float>> dc_db; // Partial of cost function with respect to bias - every neuron in hidden and output layers
+
     enum CostFunction { MSE, CROSS_ENTROPY }; // Mean Square Error, Binary Cross-Entropy
     CostFunction cost_function;
 
@@ -146,7 +146,8 @@ struct Trainer {
         outputs.resize(nn.hidden_layers + 2);
         dc_dw.resize(nn.hidden_layers + 2);
         dc_da.resize(nn.hidden_layers + 2);
-            
+        dc_db.resize(nn.hidden_layers + 2);
+
         outputs[0].resize(nn.layer_sizes[0]); // Outputs is the only one requiring input layer
 
         for (int l = 1; l < nn.hidden_layers + 2; l++) { // For each layer
@@ -155,6 +156,7 @@ struct Trainer {
             outputs[l].resize(nn.layer_sizes[l]);
             dc_dw[l].resize(nn.layer_sizes[l]);
             dc_da[l].resize(nn.layer_sizes[l]);
+            dc_db[l].resize(nn.layer_sizes[l]);
 
             for (int n = 0; n < nn.layer_sizes[l]; n++) { // For each neuron
                 dc_dw[l][n].resize(nn.layer_sizes[l - 1]);
@@ -172,7 +174,7 @@ struct Trainer {
         for (int l = 1; l < nn.hidden_layers + 1; l++) { // For each hidden layer
 
             for (int n = 0; n < nn.layer_sizes[l]; n++) { // For each neuron in this layer
-                weighted_sums[l][n] = 0;
+                weighted_sums[l][n] = nn.biases[l][n];
 
                 // Multiply the inputs by the weights and sum them
                 for (int i = 0; i < nn.layer_sizes[l - 1]; i++) { // For each of the inputs (last layer's outputs)
@@ -187,7 +189,7 @@ struct Trainer {
 
         // Output Layer
         for (int n = 0; n < nn.layer_sizes[nn.hidden_layers + 1]; n++) { // For each neuron in output layer
-            weighted_sums[nn.hidden_layers + 1][n] = 0;
+            weighted_sums[nn.hidden_layers + 1][n] = nn.biases[nn.hidden_layers + 1][n];
 
             // Multiply the inputs by the weights and sum them
             for (int i = 0; i < nn.layer_sizes[nn.hidden_layers]; i++) { // For each of the inputs (last layer's outputs)
@@ -233,11 +235,19 @@ struct Trainer {
         //      dc/da = already computed in next layer
         //      da/dz = a<L> * (1 - a<L>)
         //      dz/da<L-1> = w <weight connecting activation / output of this to next layer>
+        //
+        // dc/db = dc/da * da/dz * dz/dw
+        //  
+        //  dc/da = 2 * (actual - target)
+        //  dz/db = 1
 
         // Output Layer
         for (int n = 0; n < nn.layer_sizes[nn.hidden_layers + 1]; n++) {
-            dc_da[nn.hidden_layers + 1][n] = 2 * (outputs[nn.hidden_layers + 1][n] - target_outputs[n]);
-            
+            if (cost_function == MSE)
+                dc_da[nn.hidden_layers + 1][n] = 2 * (outputs[nn.hidden_layers + 1][n] - target_outputs[n]);
+            else // Binary Cross Entropy
+                dc_da[nn.hidden_layers + 1][n] = outputs[nn.hidden_layers + 1][n] - target_outputs[n];
+
             // Get the partial derivative of cost with respect to each weight
             for (int w = 0; w < nn.layer_sizes[nn.hidden_layers]; w++) { // For each neuron in last layer
                 dc_dw[nn.hidden_layers + 1][n][w]
@@ -245,6 +255,12 @@ struct Trainer {
                         * activated[nn.hidden_layers + 1][n] * (1 - activated[nn.hidden_layers + 1][n]) // da/dz
                         * activated[nn.hidden_layers][w]; // dz/dw
             }
+
+            // Calculate the bias gradient
+            dc_db[nn.hidden_layers + 1][n] =
+                dc_da[nn.hidden_layers + 1][n] // dc/dz
+                * activated[nn.hidden_layers + 1][n] * (1 - activated[nn.hidden_layers + 1][n]); // dz/da
+                // da/db = 1
         }
 
         // Hidden Layers
@@ -267,12 +283,17 @@ struct Trainer {
                         * activated[l][n] * (1 - activated[l][n]) // da/dz
                         * outputs[l - 1][w];; // dz/dw
                 }
+
+                dc_db[l][n] =
+                    dc_da[l][n] //dc/da
+                    * activated[l][n] * (1 - activated[l][n]); // da/dz
+                    // dz/db = 1
             }
         }
 
     }
 
-    static void adjustWeights(NeuralNetwork& nn, vector<vector<vector<float>>> changes, float learning_rate) {
+    static void adjust(NeuralNetwork& nn, vector<vector<vector<float>>> weight_changes, vector<vector<float>> bias_changes, float learning_rate) {
         if (testing) cout << "\t\t\tAdjusting Weights\n";
 
         for (int l = 1; l < nn.hidden_layers + 2; l++) { // For each hidden layer and the output layer
@@ -284,10 +305,12 @@ struct Trainer {
                 for (int w = 0; w < nn.layer_sizes[l - 1]; w++) { // For each input coming into neuron
                     if (testing) cout << "\t\t\t\t\t\tWeight " + to_string(w) + " from " + to_string(nn.weights[l][n][w]) + " to ";
                     
-                    nn.weights[l][n][w] -= changes[l][n][w] * learning_rate;
+                    nn.weights[l][n][w] -= weight_changes[l][n][w] * learning_rate;
 
                     if (testing) cout << to_string(nn.weights[l][n][w]) + "\n";
                 }
+
+                nn.biases[l][n] -= bias_changes[l][n] * learning_rate;
             }
         }
     }
@@ -297,12 +320,15 @@ struct Trainer {
             vector<vector<float>> inputs, vector<vector<float>> outputs,
             float learning_rate = 0.1, int sessions = 3) {
         vector<vector<vector<float>>> dc_dw_sum;
+        vector<vector<float>> dc_db_sum;
 
         // Set up size for each session
         dc_dw_sum.resize(nn.hidden_layers + 2);
+        dc_db_sum.resize(nn.hidden_layers + 2);
 
         for (int l = 1; l < nn.hidden_layers + 2; l++) { // For each layer
             dc_dw_sum[l].resize(nn.layer_sizes[l]);
+            dc_db_sum[l].resize(nn.layer_sizes[l]);
 
             for (int n = 0; n < nn.layer_sizes[l]; n++) { // For each neuron
                 dc_dw_sum[l][n].resize(nn.layer_sizes[l - 1]);
@@ -325,11 +351,15 @@ struct Trainer {
                 for (int n = 0; n < nn.layer_sizes[l]; n++) { // For each neuron
                     if (testing) cout << "\t\t\t\t\tNeuron " + to_string(n) + "\n";
 
+                    // Sum weight changes
                     for (int w = 0; w < nn.layer_sizes[l - 1]; w++) {
                         if (testing) cout << "\t\t\t\t\t\tWeight " + to_string(w) + " change increased by " + to_string(pass.dc_dw[l][n][w]) + "\n";
 
                         dc_dw_sum[l][n][w] += pass.dc_dw[l][n][w];
                     }
+
+                    // Sum bias changes
+                    dc_db_sum[l][n] += pass.dc_db[l][n];
                 }
             }
 
@@ -344,11 +374,13 @@ struct Trainer {
                 for (int w = 0; w < nn.layer_sizes[l - 1]; w++) {
                     dc_dw_sum[l][n][w] /= sessions;
                 }
+
+                 dc_db_sum[l][n] /= sessions;
             }
         }
 
         // Adjust weights and return
-        adjustWeights(nn, dc_dw_sum, learning_rate);
+        adjust(nn, dc_dw_sum, dc_db_sum, learning_rate);
 
         return cost_sum / sessions;
     }
