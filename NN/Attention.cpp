@@ -66,7 +66,7 @@ struct Trainer {
 
     vector<vector<float>> x; // x is the input matrix of size (sequence length x embedding_dimensions)
 
-    Trainer(AttentionHead attention_head, vector<vector<float>> input) : att_head(attention_head), x(input) {
+    Trainer(AttentionHead& attention_head, vector<vector<float>> input) : att_head(attention_head), x(input) {
         // Resize matrices
         key.resize(att_head.embedding_dimensions);
         query.resize(att_head.embedding_dimensions);
