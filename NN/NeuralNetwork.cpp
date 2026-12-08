@@ -37,10 +37,7 @@ struct NeuralNetwork {
     NeuralNetwork(int hl, vector<int> sizes)
             : hidden_layers(hl), layer_sizes(sizes) {
         
-        // Set input values
-        hidden_layers = hl;
-        layer_sizes = sizes;
-        
+        // Resize matrices
         weights.resize(hidden_layers + 2);
         biases.resize(hidden_layers + 2);
         for (int l = 1; l < hidden_layers + 2; l++) { // For each layer
@@ -119,7 +116,7 @@ struct NeuralNetwork {
 };
 
 struct Trainer {
-    NeuralNetwork nn;
+    NeuralNetwork& nn;
 
     vector<vector<float>> weighted_sums; // Layer, Neuron - every neuron in hidden and output layers
     vector<vector<float>> activated; // Layer, Neuron - every neuron in hidden layers
@@ -139,7 +136,7 @@ struct Trainer {
     vector<float> inputs;
     vector<float> target_outputs;
 
-    Trainer(NeuralNetwork neural_network, vector<float> in, vector<float> target_out, CostFunction cost_function = MSE)
+    Trainer(NeuralNetwork& neural_network, vector<float> in, vector<float> target_out, CostFunction cost_function = MSE)
             : nn(neural_network), inputs(in), target_outputs(target_out), cost_function(cost_function) {
         weighted_sums.resize(nn.hidden_layers + 2);
         activated.resize(nn.hidden_layers + 2);
@@ -215,8 +212,16 @@ struct Trainer {
             cost /= nn.layer_sizes[nn.hidden_layers + 1]; // Divide by total outputs to get average
         } else if (cost_function == CROSS_ENTROPY) {
             for (int o = 0; o < nn.layer_sizes[nn.hidden_layers + 1]; o++) { // For each output
-                cost += target_outputs[o] * log(outputs[nn.hidden_layers + 1][o])
-                        + (1 - target_outputs[o]) * log((1 - outputs[nn.hidden_layers + 1][o]));
+                float out = outputs[nn.hidden_layers + 1][o];
+                
+                // Clamp values to prevent log(0)
+                if (out < 0.000001f)
+                    out = 0.000001f;
+                else if (out > 0.999999f)
+                    out = 0.999999f;
+
+                cost += target_outputs[o] * log(out)
+                        + (1 - target_outputs[o]) * log((1 - out));
             }
 
             cost /= -nn.layer_sizes[nn.hidden_layers + 1]; // Divide by total outputs to get average
@@ -230,7 +235,8 @@ struct Trainer {
         //  da/dz = a<L> * (1 - a<L>)
         //  dz/dw = a<L-1>
         //
-        //  For output layer, dc/da = 2 * (actual - target)
+        //  For output layer using MSE, dc/da = 2 * (actual - target) / N 
+        //  For output layer using Cross-Entropy, dc/da = (actual - target) / output_count * actual * (1 - actual)
         //  For hidden layer, dc/da = sum of next layers' (dc/da *  da/dz * dz/da<this layer>)
         //      dc/da = already computed in next layer
         //      da/dz = a<L> * (1 - a<L>)
@@ -243,24 +249,51 @@ struct Trainer {
 
         // Output Layer
         for (int n = 0; n < nn.layer_sizes[nn.hidden_layers + 1]; n++) {
-            if (cost_function == MSE)
-                dc_da[nn.hidden_layers + 1][n] = 2 * (outputs[nn.hidden_layers + 1][n] - target_outputs[n]);
-            else // Binary Cross Entropy
-                dc_da[nn.hidden_layers + 1][n] = outputs[nn.hidden_layers + 1][n] - target_outputs[n];
+            if (cost_function == CROSS_ENTROPY) {
+                float out = outputs[nn.hidden_layers + 1][n];
 
-            // Get the partial derivative of cost with respect to each weight
-            for (int w = 0; w < nn.layer_sizes[nn.hidden_layers]; w++) { // For each neuron in last layer
-                dc_dw[nn.hidden_layers + 1][n][w]
-                        = dc_da[nn.hidden_layers + 1][n] // dc/da
-                        * activated[nn.hidden_layers + 1][n] * (1 - activated[nn.hidden_layers + 1][n]) // da/dz
-                        * activated[nn.hidden_layers][w]; // dz/dw
+                // Clamp values to prevent division by zero
+                if (out < 0.000001f)
+                    out = 0.000001f;
+                else if (out > 0.999999f)
+                    out = 0.999999f;
+
+                dc_da[nn.hidden_layers + 1][n] = (out - target_outputs[n])
+                        / (nn.layer_sizes[nn.hidden_layers + 1] * out * (1 - out));
+                // da_dz = (outputs[nn.hidden_layers + 1][n] * (1 - outputs[nn.hidden_layers + 1][n]));
+                // dz_dw = a<L - 1>
+                // This calculation could be simplified, but then dc_da would not be set
+
+                // Get the partial derivative of cost with respect to each weight
+                for (int w = 0; w < nn.layer_sizes[nn.hidden_layers]; w++) { // For each neuron in last layer
+                    dc_dw[nn.hidden_layers + 1][n][w]
+                            = dc_da[nn.hidden_layers + 1][n] // dc/da
+                            * (out * (1 - out)) // da/dz
+                            * activated[nn.hidden_layers][w]; // dz/dw
+                }
+
+                // Calculate the bias gradient
+                dc_db[nn.hidden_layers + 1][n] =
+                    dc_da[nn.hidden_layers + 1][n] // dc/da
+                    * (out * (1 - out)); // da/dz
+                    // dz/db = 1
+            } else { // MSE
+                dc_da[nn.hidden_layers + 1][n] = 2 * (outputs[nn.hidden_layers + 1][n] - target_outputs[n]) / nn.layer_sizes[nn.hidden_layers + 1];
+
+                // Get the partial derivative of cost with respect to each weight
+                for (int w = 0; w < nn.layer_sizes[nn.hidden_layers]; w++) { // For each neuron in last layer
+                    dc_dw[nn.hidden_layers + 1][n][w]
+                            = dc_da[nn.hidden_layers + 1][n] // dc/da
+                            * activated[nn.hidden_layers + 1][n] * (1 - activated[nn.hidden_layers + 1][n]) // da/dz
+                            * activated[nn.hidden_layers][w]; // dz/dw
+                }
+
+                // Calculate the bias gradient
+                dc_db[nn.hidden_layers + 1][n] =
+                    dc_da[nn.hidden_layers + 1][n] // dc/da
+                    * activated[nn.hidden_layers + 1][n] * (1 - activated[nn.hidden_layers + 1][n]); // da/dz
+                    // dz/db = 1
             }
-
-            // Calculate the bias gradient
-            dc_db[nn.hidden_layers + 1][n] =
-                dc_da[nn.hidden_layers + 1][n] // dc/dz
-                * activated[nn.hidden_layers + 1][n] * (1 - activated[nn.hidden_layers + 1][n]); // dz/da
-                // da/db = 1
         }
 
         // Hidden Layers
@@ -281,7 +314,7 @@ struct Trainer {
                     dc_dw[l][n][w]
                         = dc_da[l][n] // dc/da
                         * activated[l][n] * (1 - activated[l][n]) // da/dz
-                        * outputs[l - 1][w];; // dz/dw
+                        * outputs[l - 1][w]; // dz/dw
                 }
 
                 dc_db[l][n] =
@@ -293,7 +326,7 @@ struct Trainer {
 
     }
 
-    static void adjust(NeuralNetwork& nn, vector<vector<vector<float>>> weight_changes, vector<vector<float>> bias_changes, float learning_rate) {
+    static void adjust(NeuralNetwork& nn, const vector<vector<vector<float>>> weight_changes, const vector<vector<float>> bias_changes, const float learning_rate) {
         if (testing) cout << "\t\t\tAdjusting Weights\n";
 
         for (int l = 1; l < nn.hidden_layers + 2; l++) { // For each hidden layer and the output layer
@@ -318,6 +351,7 @@ struct Trainer {
     // Batch trains the given neural network by stepping through each input/output set and averaging weight changes over all of them
     static float train(NeuralNetwork& nn,
             vector<vector<float>> inputs, vector<vector<float>> outputs,
+            CostFunction cost_function,
             float learning_rate = 0.1, int sessions = 3) {
         vector<vector<vector<float>>> dc_dw_sum;
         vector<vector<float>> dc_db_sum;
@@ -339,7 +373,7 @@ struct Trainer {
         float cost_sum = 0;
 
         for (int s = 0; s < sessions; s++) {
-           Trainer pass(nn, inputs[s], outputs[s]);
+           Trainer pass(nn, inputs[s], outputs[s], cost_function);
 
             pass.forwardPass();
             pass.calculateCost();
@@ -388,7 +422,7 @@ struct Trainer {
     // For each epoch, trains the given neural network with randomized input/output sets
     static float trainEpochs(NeuralNetwork& nn,
             vector<vector<float>> inputs, vector<vector<float>> outputs, int training_set_count,
-            int epochs = 10, float learning_rate = 0.1, int sessions = 10) {
+            int epochs = 10, float learning_rate = 0.1, int sessions = 10, CostFunction cost_function = MSE) {
         const int INPUT_LAYER_SIZE = nn.layer_sizes[0];
         const int OUTPUT_LAYER_SIZE = nn.layer_sizes[nn.hidden_layers + 1];
 
@@ -427,7 +461,7 @@ struct Trainer {
                 if (testing) cout << "\n";
             }
 
-            float cost = train(nn, epoch_inputs, epoch_outputs, learning_rate, sessions);
+            float cost = train(nn, epoch_inputs, epoch_outputs, cost_function, learning_rate, sessions);
             cost_sum += cost;
 
             if (testing) cout << "\tEpoch " + to_string(e + 1) + " yielded cost " + to_string(cost) + "\n";
